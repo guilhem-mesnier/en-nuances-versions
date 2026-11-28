@@ -200,6 +200,33 @@ var B=[
  {g:"Liquid Glass",t:"Verre, parapluie au centre",n:"Le vrai parapluie au milieu d'une capsule de verre.",flotte:true,centre:true,para:true,h:60,fonce:function(s){return s},style:verre(.3,24,fin,999)},
  {g:"Liquid Glass",t:"Verre, vrais logos",n:"Les vrais logos dans le verre.",flotte:true,vrais:true,h:70,fonce:function(s){return s},style:verre(.35,24,fin,28)}
 ];
+/* 28/11 : réglages du verre, un seul réglage change à la fois (le reste : 30 %, flou 24, contour fin, coins 28, 64 px) */
+(function(){
+  var dbl=function(s){return "1px solid rgba(255,255,255,"+(s?.35:.85)+");outline:1px solid rgba(255,255,255,"+(s?.12:.35)+");outline-offset:3px"};
+  var epais=function(s){return "3px solid rgba(255,255,255,"+(s?.4:.9)+")"};
+  var irise=function(s){return "2px solid transparent;background-origin:border-box;box-shadow:0 0 0 2px rgba(254,153,81,.0)"};
+  var largeur=function(w){return "width:min("+w+"px,calc(100% - 24px));margin-left:auto;margin-right:auto;"};
+  [[.05,"Opacité 5 %","Le verre le plus transparent possible."],[.15,"Opacité 15 %",""],[.30,"Opacité 30 %","Le réglage de base."],[.50,"Opacité 50 %",""],[.75,"Opacité 75 %","Presque opaque, le plus lisible."]].forEach(function(o){
+    B.push({g:"Verre : opacité",t:o[1],n:o[2]||"Seule l'opacité change.",flotte:true,fonce:function(s){return s},style:verre(o[0],24,fin,28)});
+  });
+  [["Sans contour",sansb],["Contour fin",fin],["Double contour",dbl],["Contour blanc épais",epais],["Contour d'encre",encre]].forEach(function(c){
+    B.push({g:"Verre : contour",t:c[0],n:"Seul le contour change.",flotte:true,fonce:function(s){return s},style:verre(.3,24,c[1],28)});
+  });
+  B.push({g:"Verre : contour",t:"Contour irisé",n:"Un liseré aux couleurs du dégradé pop.",flotte:true,fonce:function(s){return s},style:function(s){return verre(.3,24,sansb,28)(s)+"box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 0 0 2px #FE9951,0 0 0 4px #F5257E,0 0 0 6px #A100FF,0 16px 36px -16px rgba(0,0,0,.5)"}});
+  [[520,"Compacte · 520 px"],[720,"Moyenne · 720 px"],[960,"Large · 960 px"],[1400,"Toute la largeur"]].forEach(function(w){
+    B.push({g:"Verre : largeur",t:w[1],n:"Seule la largeur change.",flotte:true,fonce:function(s){return s},style:function(s){return verre(.3,24,fin,28)(s)+largeur(w[0])}});
+  });
+  [[44,"Hauteur 44 px"],[52,"Hauteur 52 px"],[64,"Hauteur 64 px"],[76,"Hauteur 76 px"],[92,"Hauteur 92 px"]].forEach(function(h){
+    B.push({g:"Verre : hauteur",t:h[1],n:"Seule la hauteur change.",flotte:true,h:h[0],fonce:function(s){return s},style:verre(.3,24,fin,h[0]>70?32:28)});
+  });
+  [[0,"Coins droits"],[10,"Coins 10 px"],[20,"Coins 20 px"],[32,"Coins 32 px"],[999,"Capsule"]].forEach(function(r){
+    B.push({g:"Verre : coins",t:r[1],n:"Seuls les coins changent.",flotte:true,fonce:function(s){return s},style:verre(.3,24,fin,r[0])});
+  });
+  B.push({g:"Verre : mélanges",t:"Capsule compacte, logo au centre",n:"720 px, capsule, le vrai logo au milieu.",flotte:true,centre:true,fonce:function(s){return s},style:function(s){return verre(.25,26,fin,999)(s)+largeur(760)}});
+  B.push({g:"Verre : mélanges",t:"Verre très léger, contour irisé, compacte",n:"15 %, liseré pop, 720 px.",flotte:true,fonce:function(s){return s},style:function(s){return verre(.15,22,sansb,999)(s)+largeur(720)+"box-shadow:0 0 0 2px #FE9951,0 0 0 4px #F5257E,0 0 0 6px #A100FF,0 16px 36px -16px rgba(0,0,0,.5)"}});
+  B.push({g:"Verre : mélanges",t:"Verre dense, haut, coins doux",n:"50 %, 76 px, coins 20.",flotte:true,h:76,fonce:function(s){return s},style:verre(.5,28,fin,20)});
+  B.push({g:"Verre : mélanges",t:"Verre fin bas, pleine largeur",n:"15 %, 48 px, collé en haut.",h:48,fonce:function(s){return s},style:function(s){return verre(.15,20,sansb,0)(s)+"border-bottom:1px solid rgba(255,255,255,.6)"}});
+})();
 var liste=document.getElementById("liste"),filtres=document.getElementById("filtres"),groupe="Tous";
 function dessiner(){
   liste.innerHTML=B.map(function(c,i){if(groupe!=="Tous"&&c.g!==groupe)return"";return '<section class="essai" id="b'+(i+1)+'"><header><b>'+(i+1)+' · '+c.t+'</b><span>'+c.g+'</span><p>'+c.n+'</p></header><div class="ecran">'+barre(c)+contenu()+'</div></section>';}).join("");
