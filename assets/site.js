@@ -14,6 +14,13 @@
       bouton.setAttribute("aria-label", t === "dark" ? "Passer en mode clair" : "Passer en mode sombre");
     }
     document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta){ meta.setAttribute("content", t === "dark" ? "#0D1238" : "#FBF3D5"); });
+    /* Safari (Mac en clair + site en sombre) ne recalcule pas toujours les couleurs : on les écrit directement sur la page. */
+    var cs = document.querySelector('meta[name="color-scheme"]'); if(cs) cs.setAttribute("content", t);
+    var v = t === "dark" ? {"--fond":"#0D1238","--fond-2":"#151C52","--fond-3":"#1E2766","--texte":"#FFFFFF"} : {"--fond":"#FBF3D5","--fond-2":"#FFFDF4","--fond-3":"#F3E7BF","--texte":"#000000"};
+    for(var k in v) racine.style.setProperty(k, v[k]);
+    racine.style.colorScheme = t;
+    racine.style.backgroundColor = v["--fond"];
+    if(document.body){ document.body.style.backgroundColor = v["--fond"]; document.body.style.color = v["--texte"]; }
   }
   var clairSeul = racine.getAttribute("data-clair-seul") === "oui";
   appliquer(clairSeul ? "light" : (racine.getAttribute("data-theme") || "light"));

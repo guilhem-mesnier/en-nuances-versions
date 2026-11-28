@@ -26,8 +26,8 @@
 <link rel="manifest" href="manifeste-v2.webmanifest">
 <link rel="preload" href="assets/fonts/poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/super-golden.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=9.19">
-<script>document.documentElement.classList.add("js");(function(){var t;try{t=localStorage.getItem("en-nuances-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+<link rel="stylesheet" href="assets/site.css?v=9.20">
+<script>document.documentElement.classList.add("js");(function(){var t;try{t=localStorage.getItem("en-nuances-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;var m=document.querySelector('meta[name=color-scheme]');if(m)m.setAttribute("content",t)})();</script>
 <link rel="stylesheet" href="beta-atelier.css?v=1">
 <script src="beta-atelier.js?v=1" defer></script>
 <meta name="robots" content="noindex">
@@ -106,6 +106,31 @@
     </div>
   </div>
 </section>
+
+<section class="section acc-videos" aria-labelledby="titre-videos">
+  <div class="enveloppe">
+    <div class="acc-tete">
+      <img src="assets/logos/parlons-mieux-icone.webp" alt="" width="56" height="56">
+      <div><p class="acc-sur">Parlons mieux</p><h2 id="titre-videos">Les dernières vidéos</h2></div>
+      <a class="lien-fleche acc-tout" href="beta/parlons-mieux.html">Tout Parlons mieux</a>
+    </div>
+    <div id="pm-grande" class="pm-grande" hidden></div>
+    <div id="pm-videos" class="pm-videos"></div>
+    <p class="acc-note">Les vidéos se chargent seulement quand tu cliques dessus.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titre-aussi">
+  <div class="enveloppe">
+    <h2 id="titre-aussi" class="acc-h2">Et aussi sur le site</h2>
+    <ul class="acc-cartes">
+      <li><a class="acc-carte acc-c1" href="beta/boutique.html"><span class="acc-pi" aria-hidden="true">🛍️</span><h3>La boutique</h3><p>Elle ouvre bientôt. On t'explique déjà comment se passera un achat.</p><span class="lien-fleche">Voir la boutique</span></a></li>
+      <li><a class="acc-carte acc-c2" href="beta/a-propos.html"><span class="acc-pi" aria-hidden="true">📖</span><h3>Notre histoire</h3><p>Comment Catherine et Guilhem ont lancé En nuances, chapitre après chapitre.</p><span class="lien-fleche">Lire l'histoire</span></a></li>
+      <li><a class="acc-carte acc-c3" href="beta/idee.html"><span class="acc-pi" aria-hidden="true">💡</span><h3>Une idée ?</h3><p>Un sujet de podcast, une case pour le calendrier, une envie pour le site.</p><span class="lien-fleche">Proposer une idée</span></a></li>
+      <li><a class="acc-carte acc-c4" href="beta/contact.html"><span class="acc-pi" aria-hidden="true">✉️</span><h3>Écris-nous</h3><p>Une question, un souci, une histoire à raconter : une vraie personne te lit.</p><span class="lien-fleche">Nous écrire</span></a></li>
+    </ul>
+  </div>
+</section>
 </main>
 <footer class="pied">
   <div class="enveloppe">
@@ -147,8 +172,8 @@
     </div>
   </div>
 </footer>
-<script src="assets/config.js?v=9.19" defer></script>
-<script src="assets/site.js?v=9.19" defer></script>
-
+<script src="assets/config.js?v=9.20" defer></script>
+<script src="assets/site.js?v=9.20" defer></script>
+<script src="assets/youtube.js?v=9.20" defer></script><script src="assets/parlons-mieux.js?v=9.20" defer></script>
 </body>
 </html>

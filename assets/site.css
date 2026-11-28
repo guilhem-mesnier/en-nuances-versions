@@ -840,3 +840,26 @@ body.page-legale .tableau-defile{border:2.5px solid #2A0B3D;border-radius:22px;b
 .nav .nav-pi{width:28px;height:28px;flex:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.nav a:hover .nav-pi{transform:rotate(-8deg) scale(1.12)}
 /* 9.19 : liens de la barre centrés entre le logo et le bouton clair/sombre ; marque et liens centrés en hauteur */
 @media (min-width:1241px){.entete .enveloppe{align-items:center}.entete .nav{margin-left:auto;margin-right:auto}.entete .nav ul{align-items:center}.entete .outils{margin-left:0}}
+/* ---------- 9.20 : accueil enrichi ---------- */
+.acc-tete{display:flex;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.acc-tete img{border-radius:14px;border:2.5px solid var(--encre);box-shadow:4px 4px 0 var(--encre)}
+.acc-sur{margin:0;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;color:#A100FF}
+[data-theme="dark"] .acc-sur{color:#D9A8FF}
+.acc-tete h2{margin:0}
+.acc-tout{margin-left:auto}
+.acc-videos .pm-videos>*:nth-child(n+5){display:none}
+.acc-note{font-size:.9rem;opacity:.75;margin-top:14px}
+.acc-h2{margin-bottom:22px}
+.acc-cartes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.acc-carte{display:flex;flex-direction:column;gap:8px;height:100%;padding:24px;border-radius:24px;color:#fff;text-decoration:none;border:2.5px solid var(--encre);box-shadow:6px 6px 0 var(--encre);transition:transform .16s cubic-bezier(.3,1.6,.5,1),box-shadow .16s}
+.acc-carte:hover,.acc-carte:focus-visible{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--encre)}
+.acc-carte h3{margin:0;font-size:1.35rem;color:#fff}
+.acc-carte p{margin:0;flex:1;color:#fff}
+.acc-carte .lien-fleche{color:#fff;font-weight:700}
+.acc-pi{font-size:2rem;line-height:1}
+.acc-c1{background:linear-gradient(150deg,#FE9951,#FB4E5F 55%,#F5257E)}
+.acc-c2{background:linear-gradient(150deg,#5B17A8,#2A0B5C)}
+.acc-c3{background:linear-gradient(150deg,#A100FF,#3B0A6E)}
+.acc-c4{background:linear-gradient(150deg,#00A0FF,#5B17A8)}
+@media (max-width:1000px){.acc-cartes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.acc-cartes{grid-template-columns:1fr}.acc-tout{margin-left:0}}
