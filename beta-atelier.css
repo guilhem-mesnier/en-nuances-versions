@@ -1,17 +1,5 @@
 /* Site bêta d'En nuances : panneau Atelier et variantes à l'essai */
-@font-face{font-family:"B Super Dream";src:url(assets/fonts/super-dream.woff2) format("woff2")}
-@font-face{font-family:"B Super Golden";src:url(beta-polices/super-golden.woff2) format("woff2")}
-@font-face{font-family:"B Super Maples";src:url(beta-polices/super-maples.woff2) format("woff2")}
-@font-face{font-family:"B Super Nugget";src:url(beta-polices/super-nugget.woff2) format("woff2")}
-@font-face{font-family:"B Nougat";src:url(beta-polices/nougat.woff2) format("woff2")}
-@font-face{font-family:"B Matcha Cih";src:url(beta-polices/matcha-cih.woff2) format("woff2")}
-@font-face{font-family:"B Super Funtime";src:url(beta-polices/super-funtime.woff2) format("woff2")}
-@font-face{font-family:"B Super Fashion";src:url(beta-polices/super-fashion.woff2) format("woff2")}
-@font-face{font-family:"B Super Basic";src:url(beta-polices/super-basic.woff2) format("woff2")}
-@font-face{font-family:"B Super Funky";src:url(beta-polices/super-funky.woff2) format("woff2")}
-@font-face{font-family:"B Super Joyful";src:url(beta-polices/super-joyful.woff2) format("woff2")}
-@font-face{font-family:"B Super Theory";src:url(beta-polices/super-theory.woff2) format("woff2")}
-@font-face{font-family:"B Matcha Style";src:url(beta-polices/matcha-style.woff2) format("woff2")}
+@font-face{font-family:"Super Dream";src:url(assets/fonts/super-dream.woff2) format("woff2")}
 html[data-b-titre] main h1,html[data-b-titre] main h2,html[data-b-titre] .ct-grande h3,html[data-b-titre] .hi-personne h3{font-family:var(--b-titre),"Super Dream",sans-serif!important}
 html[data-b-sous] main h3,html[data-b-sous] .surtitre,html[data-b-sous] .hi-quand,html[data-b-sous] .ct-sur,html[data-b-sous] .fo-sur{font-family:var(--b-sous),"Poppins",sans-serif!important;font-weight:400!important;letter-spacing:.01em}
 /* Barres */

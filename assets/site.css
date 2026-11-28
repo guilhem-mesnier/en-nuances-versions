@@ -837,3 +837,4 @@ body.page-legale .tableau-defile{border:2.5px solid #2A0B3D;border-radius:22px;b
 .ct-titre{font-size:clamp(2.8rem,6.6vw,5.6rem)!important;flex-wrap:nowrap;white-space:nowrap}
 @media (max-width:420px){.ct-titre{font-size:2.5rem!important}}
 .fo-choix legend{float:left;width:100%;display:flex;align-items:center;gap:.2rem;flex-wrap:wrap}.fo-choix legend+label{clear:both}
+.nav .nav-pi{width:28px;height:28px;flex:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.nav a:hover .nav-pi{transform:rotate(-8deg) scale(1.12)}

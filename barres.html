@@ -1,139 +1,70 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-mode="clair">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>En nuances, les barres de navigation à l'essai</title>
+<title>En nuances, l'atelier des barres de navigation</title>
 <link rel="icon" href="assets/favicon-v2-noir-64.png">
 <style>
 @font-face{font-family:"Super Dream";src:url(assets/fonts/super-dream.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Super Golden";src:url(assets/fonts/super-golden.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Poppins";font-weight:400;src:url(assets/fonts/poppins-Regular.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Poppins";font-weight:600;src:url(assets/fonts/poppins-SemiBold.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Poppins";font-weight:700;src:url(assets/fonts/poppins-Bold.woff2) format("woff2");font-display:swap}
-:root{--encre:#2A0B3D;--creme:#FFF8EE;--pop:linear-gradient(105deg,#FE9951,#FB4E5F 45%,#F5257E 75%,#A100FF)}
+:root{--encre:#2A0B3D;--pop:linear-gradient(105deg,#FE9951,#FB4E5F 45%,#F5257E 75%,#A100FF);--page:#FFF8EE;--carte:#fff;--texte:#2A0B3D;--doux:#5B4B6B}
+html[data-mode="sombre"]{--page:#0D1238;--carte:#161C4A;--texte:#F7F2FF;--doux:#C9C4E6}
 *{box-sizing:border-box}
-body{margin:0;color:var(--encre);background:var(--creme);font:16px/1.6 "Poppins",system-ui,sans-serif}
+body{margin:0;color:var(--texte);background:var(--page);font:16px/1.6 "Poppins",system-ui,sans-serif;transition:background .3s,color .3s}
 a{color:inherit}
-.tete{text-align:center;padding:56px 20px 30px;background:#0D1238;color:#fff}
-.tete h1{font:400 clamp(2.2rem,5.4vw,4rem)/1.05 "Super Dream",sans-serif;margin:0 0 10px}
-.tete p{max-width:720px;margin:0 auto 18px;color:#DCD6F5}
-.tete .retour{display:inline-block;padding:10px 22px;border-radius:999px;background:#FFFDF4;color:var(--encre);font-weight:700;text-decoration:none;border:2.5px solid #000;box-shadow:4px 4px 0 #000}
-.sommaire{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:1100px;margin:18px auto 0}
-.sommaire a{font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.22)}
-main{max-width:1320px;margin:0 auto;padding:34px clamp(14px,3vw,40px) 80px;display:grid;gap:40px}
-.essai{border-radius:30px;overflow:hidden;border:2.5px solid var(--encre);box-shadow:8px 8px 0 var(--encre);background:#fff}
-.essai>header{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:18px 24px;border-bottom:2.5px solid var(--encre);background:#FFFDF4}
-.essai>header b{font:400 1.5rem "Super Dream",sans-serif}
-.essai>header span{font-size:.85rem;font-weight:700;padding:2px 10px;border-radius:999px;background:#FFE45E;border:1.5px solid var(--encre)}
-.essai>header p{margin:0;flex-basis:100%;font-size:.95rem;color:#4A3A5A}
-.scene{position:relative;min-height:230px;padding:22px clamp(10px,2.4vw,28px) 26px;overflow:hidden}
-.scene.creme{background:var(--creme)}
-.scene.photo{background:linear-gradient(120deg,#FFB5D8,#C9A8FF 40%,#8FD3FF 70%,#B6F5D6)}
-.scene.photo::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 70%,#FE9951 0 60px,transparent 61px),radial-gradient(circle at 80% 30%,#F5257E 0 80px,transparent 81px),radial-gradient(circle at 55% 85%,#3FCB93 0 50px,transparent 51px);opacity:.75}
-.scene.nuit{background:#0D1238}
-.faux-texte{position:relative;max-width:640px;margin:26px auto 0;text-align:center}
-.faux-texte h2{font:400 clamp(1.6rem,3.4vw,2.4rem)/1.1 "Super Dream",sans-serif;margin:0 0 6px}
-.faux-texte p{margin:0;opacity:.8}
-
-/* Pictogrammes travaillés */
-.pi{width:30px;height:30px;flex:none;display:block}
-.nv a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;white-space:nowrap;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s,box-shadow .2s}
-.nv a:active{transform:scale(.94)!important}
-.nv img.lg{height:34px;width:auto;display:block}
-
-/* 1. Actuelle */
-.b1{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 22px;background:#F6ECFF;border-bottom:1px solid rgba(42,11,61,.15)}
-.b1 .marque img{height:46px;display:block}
-.b1 .nv{display:flex;gap:6px;align-items:center}
-.b1 .nv a{padding:9px 16px;border-radius:999px}
-.b1 .nv a:hover{background:#fff}
-.b1 .nv a.ici{color:#fff;background:var(--pop);border:2px solid var(--encre);box-shadow:3px 3px 0 var(--encre)}
-
-/* 2. Plus fine */
-.b2{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 20px;background:#F6ECFF;border-bottom:1px solid rgba(42,11,61,.15)}
-.b2 .marque img{height:30px;display:block}
-.b2 .nv{display:flex;gap:2px}
-.b2 .nv a{font-size:.9rem;padding:6px 12px;border-radius:999px;gap:7px}
-.b2 .pi{width:22px;height:22px}.b2 img.lg{height:24px}
-.b2 .nv a:hover{background:#fff}
-.b2 .nv a.ici{background:var(--encre);color:#fff}
-
-/* 3. Logo au centre, parapluie qui tourne */
-.b3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:12px 22px;background:#fff;border-bottom:2.5px solid var(--encre)}
-.b3 .g{justify-self:end}.b3 .d{justify-self:start}
-.b3 .nv{display:flex;gap:4px}
-.b3 .nv a{padding:8px 14px;border-radius:999px}
-.b3 .nv a:hover{background:#FFF3A6}
-.b3 .centre{position:relative;display:block;width:190px;height:58px}
-.b3 .centre .mots{position:absolute;inset:0;background:url(assets/logos/en-nuances-noir.svg) center/contain no-repeat;clip-path:inset(42% 0 0 0)}
-.b3 .centre .pluie{position:absolute;left:21%;top:0;width:36%;height:52%;background:url(assets/logos/parapluie-noir.svg) center/contain no-repeat;transform-origin:50% 90%;transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
-.b3 .centre:hover .pluie{transform:rotate(360deg)}
-.b3 .centre:active .pluie{transform:rotate(-20deg) scale(.9)}
-
-/* 4. Parapluie seul, au centre */
-.b4{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:10px 22px;background:#F6ECFF}
-.b4 .g{justify-self:end}.b4 .d{justify-self:start}
-.b4 .nv{display:flex;gap:4px}.b4 .nv a{padding:8px 14px;border-radius:16px}.b4 .nv a:hover{background:#fff;box-shadow:0 4px 0 var(--encre)}
-.b4 .rond{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2.5px solid var(--encre);box-shadow:4px 4px 0 var(--encre);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
-.b4 .rond img{width:42px}
-.b4 .rond:hover{transform:rotate(-12deg) scale(1.08)}
-
-/* 5. Parapluie seul, à gauche */
-.b5{display:flex;align-items:center;gap:18px;padding:10px 22px;background:#fff;border-bottom:1px solid rgba(42,11,61,.12)}
-.b5 .seul{display:flex;align-items:center;gap:10px;font:400 1.4rem "Super Dream",sans-serif;text-decoration:none}
-.b5 .seul img{width:46px;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
-.b5 .seul:hover img{transform:translateY(-4px) rotate(-14deg)}
-.b5 .nv{display:flex;gap:4px;margin-left:auto}.b5 .nv a{padding:8px 14px;border-radius:999px}.b5 .nv a:hover{background:#F6ECFF}
-.b5 .nv a.ici{background:#FFE45E;border:2px solid var(--encre)}
-
-/* 6. Flottante pleine, rétro pop (style des logos) */
-.b6{position:relative;margin:4px auto 0;max-width:1080px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px 10px 22px;background:#FFFDF4;border:3px solid var(--encre);border-radius:28px;box-shadow:7px 7px 0 var(--encre)}
-.b6 .marque img{height:40px;display:block}
-.b6 .nv{display:flex;gap:6px}
-.b6 .nv a{padding:8px 14px;border-radius:18px;border:2px solid transparent}
-.b6 .nv a:hover{border-color:var(--encre);background:#FFE45E;box-shadow:3px 3px 0 var(--encre);transform:translate(-1px,-1px)}
-.b6 .nv a.ici{background:var(--pop);color:#fff;border-color:var(--encre);box-shadow:3px 3px 0 var(--encre)}
-
-/* 7. Flottante en Liquid Glass */
-.b7{position:relative;margin:4px auto 0;max-width:1080px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px 10px 22px;border-radius:30px;
-background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.18));-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);
-border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.25),0 18px 40px -14px rgba(42,11,61,.45)}
-.b7::after{content:"";position:absolute;inset:1px;border-radius:29px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.55),transparent 28%,transparent 72%,rgba(255,255,255,.3))}
-.b7 .marque img{height:40px;display:block}
-.b7 .nv{display:flex;gap:4px;position:relative;z-index:1}
-.b7 .nv a{padding:8px 14px;border-radius:22px}
-.b7 .nv a:hover{background:rgba(255,255,255,.45)}
-.b7 .nv a.ici{background:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,0 6px 14px -8px rgba(42,11,61,.5)}
-
-/* 8. Seulement les vrais logos (avec leur texte) */
-.b8{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 24px;background:#fff;border-bottom:2.5px solid var(--encre)}
-.b8 .marque img{height:44px;display:block}
-.b8 .nv{display:flex;align-items:center;gap:14px}
-.b8 .nv a{padding:6px 10px;border-radius:18px}
-.b8 .nv a:hover{background:#F6ECFF;transform:translateY(-2px) rotate(-2deg)}
-.b8 .nv a.ici{background:#FFF3A6;box-shadow:inset 0 -3px 0 #F5257E}
-.b8 img.osdt{height:50px}.b8 img.pm{height:30px}
-.b8 .mot{font:400 1.25rem "Super Dream",sans-serif}
-
-/* 9. Parapluie au centre, barre flottante pop */
-.b9{position:relative;margin:4px auto 0;max-width:1080px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:8px 14px;background:var(--encre);border-radius:999px;box-shadow:0 10px 0 #000}
-.b9 .g{justify-self:end}.b9 .d{justify-self:start}
-.b9 .nv{display:flex;gap:4px}.b9 .nv a{color:#fff;padding:8px 14px;border-radius:999px}
-.b9 .nv a:hover{background:rgba(255,255,255,.14)}
-.b9 .nv a.ici{background:#fff;color:var(--encre)}
-.b9 .centre{width:62px;height:62px;margin:-18px 0;border-radius:50%;display:grid;place-items:center;background:#FFFDF4;border:3px solid #000;box-shadow:0 6px 0 #000;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
-.b9 .centre img{width:40px}.b9 .centre:hover{transform:rotate(360deg)}
-
-/* 10. Sombre, logos et lueur */
-.b10{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px;background:#0D1238;color:#fff}
-.b10 .marque img{height:42px;display:block}
-.b10 .nv{display:flex;gap:6px}
-.b10 .nv a{padding:8px 14px;border-radius:16px;color:#fff}
-.b10 .nv a:hover{background:rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(255,255,255,.2)}
-.b10 .nv a.ici{background:linear-gradient(135deg,rgba(245,37,126,.35),rgba(161,0,255,.35));box-shadow:0 0 22px rgba(245,37,126,.5),inset 0 0 0 1px rgba(255,140,198,.6)}
-
+.tete{text-align:center;padding:52px 18px 26px;background:#0D1238;color:#fff}
+.tete img.logo{width:min(300px,70vw);height:auto}
+.tete h1{font:400 clamp(2rem,5vw,3.6rem)/1.05 "Super Dream",sans-serif;margin:14px 0 10px}
+.tete p{max-width:760px;margin:0 auto 18px;color:#DCD6F5}
+.outils{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:12px 16px;background:color-mix(in srgb,var(--page) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--texte) 15%,transparent)}
+.outils button,.outils a{font:700 14px "Poppins",sans-serif;padding:9px 16px;border-radius:999px;border:2px solid var(--encre);background:#FFFDF4;color:var(--encre);cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--encre)}
+.outils button[aria-pressed="true"]{background:var(--pop);color:#fff}
+.outils .filtres{display:flex;flex-wrap:wrap;gap:6px}
+.outils .filtres button{box-shadow:none;padding:6px 12px;font-size:13px}
+main{max-width:1380px;margin:0 auto;padding:28px clamp(12px,3vw,36px) 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,600px),1fr));gap:28px}
+.essai{border-radius:28px;overflow:hidden;border:2.5px solid var(--encre);box-shadow:7px 7px 0 var(--encre);background:var(--carte)}
+html[data-mode="sombre"] .essai{border-color:#000;box-shadow:7px 7px 0 #000}
+.essai>header{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:14px 20px}
+.essai>header b{font:400 1.3rem "Super Dream",sans-serif}
+.essai>header span{font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;background:#FFE45E;color:#2A0B3D;border:1.5px solid var(--encre)}
+.essai>header p{margin:0;flex-basis:100%;font-size:.9rem;color:var(--doux)}
+.essai.large{grid-column:1/-1}
+/* Le petit écran qui défile derrière la barre */
+.ecran{position:relative;height:400px;overflow:auto;overscroll-behavior:contain;background:var(--page);border-top:2.5px solid var(--encre);scrollbar-width:thin}
+.contenu{padding:18px 18px 40px;display:grid;gap:16px}
+.contenu .grand{height:170px;border-radius:22px;background:var(--pop);display:grid;place-items:center;color:#fff;font:400 2rem "Super Dream",sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.contenu img{width:100%;border-radius:18px;display:block;border:2px solid var(--encre)}
+.contenu .tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.contenu .tuiles i{height:110px;border-radius:18px;display:block}
+.contenu p{margin:0;color:var(--doux)}
+/* La barre */
+.barre{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:0 16px;min-height:var(--h,64px);transition:background .25s,box-shadow .25s}
+.barre.flotte{top:12px;margin:12px 12px 0}
+.barre .nv{display:flex;align-items:center;gap:2px;min-width:0;flex-wrap:nowrap;overflow:hidden}
+.barre .nv a{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;text-decoration:none;font-weight:700;font-size:.88rem;white-space:nowrap;transition:transform .18s cubic-bezier(.3,1.6,.5,1),background .2s}
+.barre .nv a:hover{transform:translateY(-1px)}
+.barre .nv a:active{transform:scale(.93)}
+.barre .pi{width:24px;height:24px;flex:none}
+.barre .ic{width:24px;height:24px;border-radius:7px;flex:none}
+.barre .vl-osdt{height:36px;width:auto}.barre .vl-pm{height:22px;width:auto}
+.barre .logo{height:calc(var(--h,64px)*.62);width:auto;display:block;flex:none}
+.barre .para{height:calc(var(--h,64px)*.74);width:auto;display:block;flex:none;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.barre .marque:hover .para{transform:rotate(360deg)}
+.barre .marque{display:flex;align-items:center;flex:none}
+.barre .marque:hover .logo{transform:rotate(-2deg) scale(1.04)}.barre .logo{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.barre.gauche .nv{margin-left:auto}
+.barre.centre{display:grid;grid-template-columns:1fr auto 1fr}
+.barre.centre .nv.g{justify-self:end}.barre.centre .nv.d{justify-self:start}
+.barre .ici{color:#fff!important;background:var(--pop)!important}
+/* Tons */
+.t-clair{color:#2A0B3D}.t-fonce{color:#fff}
+.t-fonce .nv a:hover{background:rgba(255,255,255,.14)}.t-clair .nv a:hover{background:rgba(42,11,61,.07)}
+@media(max-width:700px){.barre .txt{display:none}.barre .nv a{padding:7px 8px}.contenu .tuiles{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Galerie de boutons */
 .galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;padding:26px}
 .case{display:grid;gap:10px;justify-items:center;text-align:center;padding:22px 14px;border-radius:22px;background:#FFFDF4;border:2px dashed rgba(42,11,61,.25)}
@@ -152,11 +83,6 @@ border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,
 .k11{color:#fff;background:#E52B2B;border-radius:999px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 6px 0 #8F1018}.k11:active{transform:translateY(4px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 2px 0 #8F1018}
 .k12{color:var(--encre);background:#fff;border-radius:999px;border:2.5px solid var(--encre);position:relative;overflow:hidden}.k12::before{content:"";position:absolute;inset:0;background:var(--pop);transform:translateX(-101%);transition:transform .35s ease;z-index:-1}.k12{isolation:isolate}.k12:hover{color:#fff}.k12:hover::before{transform:none}
 .etincelle{position:fixed;pointer-events:none;z-index:99;width:8px;height:8px;border-radius:50%}
-.nv{flex-wrap:wrap;justify-content:flex-end;min-width:0}.b6,.b7{flex-wrap:wrap}.b6 .nv a,.b7 .nv a{padding:8px 11px}
-.b8 img.osdt{height:62px}.b8 img.pm{height:38px}
-@media(max-width:1180px){.b6 .nv .txt,.b7 .nv .txt{font-size:.9rem}}
-@media(max-width:860px){.nv .txt{display:none}.b3,.b4,.b9{grid-template-columns:1fr}.b3 .g,.b3 .d,.b4 .g,.b4 .d,.b9 .g,.b9 .d{justify-self:center}.b6,.b7{flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -173,55 +99,18 @@ border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,
 <symbol id="i-bul" viewBox="0 0 32 32"><path d="M5 9.5A4.5 4.5 0 0 1 9.5 5h13A4.5 4.5 0 0 1 27 9.5v8a4.5 4.5 0 0 1-4.5 4.5H14l-6 5v-5.2A4.5 4.5 0 0 1 5 17.5z" fill="url(#gBul)" stroke="#2A0B3D" stroke-width="2" stroke-linejoin="round"/><path d="M16 18s-4-2.3-4-5c0-1.4 1-2.4 2.3-2.4.8 0 1.4.4 1.7 1 .3-.6.9-1 1.7-1 1.3 0 2.3 1 2.3 2.4 0 2.7-4 5-4 5z" fill="#fff"/><path d="M8.5 9.5c.6-1.2 1.6-1.8 3-1.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></symbol>
 </defs>
 </svg>
-
 <div class="tete">
-<h1>Les barres de navigation à l'essai</h1>
-<p>Dix barres à comparer, en vrai : survole, clique, regarde la page « active ». Puis une nouvelle série de pictogrammes et une galerie de boutons. Rien de tout ça n'est encore sur le vrai site.</p>
-<a class="retour" href="index.html">← Toutes les versions</a>
-<nav class="sommaire"><a href="#e1">1 · Actuelle</a><a href="#e2">2 · Plus fine</a><a href="#e3">3 · Logo au centre</a><a href="#e4">4 · Parapluie au centre</a><a href="#e5">5 · Parapluie à gauche</a><a href="#e6">6 · Flottante pop</a><a href="#e7">7 · Liquid Glass</a><a href="#e8">8 · Vrais logos</a><a href="#e9">9 · Capsule nuit</a><a href="#e10">10 · Sombre</a><a href="#pictos">Pictogrammes</a><a href="#boutons">Boutons</a></nav>
+<img class="logo" src="assets/logos/en-nuances-nacre.svg" alt="En nuances">
+<h1>L'atelier des barres de navigation</h1>
+<p>Chaque barre est posée sur un petit écran : fais défiler à l'intérieur pour voir le contenu passer dessous. Le bouton du haut passe toute la page en mode clair ou sombre. Toutes les barres gardent le vrai logo En nuances ou son vrai parapluie.</p>
 </div>
-
+<div class="outils">
+<a href="index.html">← Toutes les versions</a>
+<button type="button" id="mode" aria-pressed="false">🌙 Mode sombre</button>
+<div class="filtres" id="filtres"></div>
+</div>
+<main id="liste"></main>
 <main>
-<section class="essai" id="e1"><header><b>1 · La barre actuelle</b><span>référence</span><p>Celle qui est en ligne aujourd'hui, avec les nouveaux pictogrammes.</p></header>
-<div class="scene creme"><div class="b1"><a class="marque" href="#e1"><img src="assets/logos/en-nuances-noir.svg" alt="En nuances"></a><nav class="nv"><a href="#e1"><img class="lg" src="assets/logos/on-sdit-tout-clair.webp" alt=""><span class="txt">On s'dit tout !</span></a><a href="#e1"><img class="lg" src="assets/logos/parlons-mieux-icone.webp" alt=""><span class="txt">Parlons mieux</span></a><a class="ici" href="#e1"><svg class="pi"><use href="#i-cal"/></svg><span class="txt">Le calendrier</span></a><a href="#e1"><svg class="pi"><use href="#i-sac"/></svg><span class="txt">Boutique</span></a><a href="#e1"><svg class="pi"><use href="#i-liv"/></svg><span class="txt">Notre histoire</span></a></nav></div>
-<div class="faux-texte"><h2>Parler, écouter, et mettre des nuances.</h2><p>Un faux contenu, pour juger la barre au-dessus d'une page.</p></div></div></section>
-
-<section class="essai" id="e2"><header><b>2 · Plus fine</b><span>moins haute, logos plus petits</span><p>La même idée, mais la barre prend presque deux fois moins de hauteur.</p></header>
-<div class="scene creme"><div class="b2"><a class="marque" href="#e2"><img src="assets/logos/en-nuances-noir.svg" alt="En nuances"></a><nav class="nv"><a href="#e2"><img class="lg" src="assets/logos/on-sdit-tout-clair.webp" alt=""><span class="txt">On s'dit tout !</span></a><a href="#e2"><img class="lg" src="assets/logos/parlons-mieux-icone.webp" alt=""><span class="txt">Parlons mieux</span></a><a href="#e2"><svg class="pi"><use href="#i-cal"/></svg><span class="txt">Le calendrier</span></a><a class="ici" href="#e2"><svg class="pi"><use href="#i-sac"/></svg><span class="txt">Boutique</span></a><a href="#e2"><svg class="pi"><use href="#i-liv"/></svg><span class="txt">Notre histoire</span></a></nav></div>
-<div class="faux-texte"><h2>Plus de place pour la page.</h2><p>Idéal sur un écran de 14 pouces.</p></div></div></section>
-
-<section class="essai" id="e3"><header><b>3 · Le logo au centre</b><span>le parapluie tourne au survol</span><p>Passe la souris sur le logo : le parapluie fait un tour complet. Clique : il se penche.</p></header>
-<div class="scene creme"><div class="b3"><nav class="nv g"><a href="#e3"><img class="lg" src="assets/logos/on-sdit-tout-clair.webp" alt=""><span class="txt">On s'dit tout !</span></a><a href="#e3"><img class="lg" src="assets/logos/parlons-mieux-icone.webp" alt=""><span class="txt">Parlons mieux</span></a></nav><a class="centre" href="#e3" aria-label="En nuances"><span class="mots"></span><span class="pluie"></span></a><nav class="nv d"><a href="#e3"><svg class="pi"><use href="#i-cal"/></svg><span class="txt">Calendrier</span></a><a href="#e3"><svg class="pi"><use href="#i-sac"/></svg><span class="txt">Boutique</span></a><a href="#e3"><svg class="pi"><use href="#i-liv"/></svg><span class="txt">Histoire</span></a></nav></div>
-<div class="faux-texte"><h2>Le logo comme une signature.</h2></div></div></section>
-
-<section class="essai" id="e4"><header><b>4 · Le parapluie seul, au centre</b><span>sans les lettres</span><p>Le parapluie dans un rond, au milieu ; il s'incline au survol.</p></header>
-<div class="scene photo"><div class="b4"><nav class="nv g"><a href="#e4"><img class="lg" src="assets/logos/on-sdit-tout-clair.webp" alt=""><span class="txt">On s'dit tout !</span></a><a href="#e4"><img class="lg" src="assets/logos/parlons-mieux-icone.webp" alt=""><span class="txt">Parlons mieux</span></a></nav><a class="rond" href="#e4" aria-label="En nuances"><img src="assets/symboles/parapluie.svg" alt=""></a><nav class="nv d"><a href="#e4"><svg class="pi"><use href="#i-cal"/></svg><span class="txt">Calendrier</span></a><a href="#e4"><svg class="pi"><use href="#i-sac"/></svg><span class="txt">Boutique</span></a><a href="#e4"><svg class="pi"><use href="#i-liv"/></svg><span class="txt">Histoire</span></a></nav></div>
-<div class="faux-texte"><h2>Le symbole suffit.</h2></div></div></section>
-
-<section class="essai" id="e5"><header><b>5 · Le parapluie seul, à gauche</b><span>pas au centre</span><p>Le parapluie en couleurs suivi du nom écrit en Super Dream, les liens à droite.</p></header>
-<div class="scene creme"><div class="b5"><a class="seul" href="#e5"><img src="assets/symboles/parapluie.svg" alt="">En nuances</a><nav class="nv"><a href="#e5"><img class="lg" src="assets/logos/on-sdit-tout-clair.webp" alt=""><span class="txt">On s'dit tout !</span></a><a href="#e5"><img class="lg" src="assets/logos/parlons-mieux-icone.webp" alt=""><span class="txt">Parlons mieux</span></a><a class="ici" href="#e5"><svg class="pi"><use href="#i-cal"/></svg><span class="txt">Calendrier</span></a><a href="#e5"><svg class="pi"><use href="#i-sac"/></svg><span class="txt">Boutique</span></a><a href="#e5"><svg class="pi"><use href="#i-liv"/></svg><span class="txt">Histoire</span></a></nav></div>
-<div class="faux-texte"><h2>Plus léger, plus joueur.</h2></div></div></section>
-
-<section class="essai" id="e6"><header><b>6 · Flottante, pleine, rétro pop</b><span>sans transparence</span><p>Un grand rectangle arrondi qui flotte au-dessus de la page, crème, contour d'encre et ombre pleine, comme les logos.</p></header>
-<div class="scene photo"><div class="b6"><a class="marque" href="#e6"><img src="assets/logos/en-nuances-noir.svg" alt="En nuances"></a><nav class="nv"><a href="#e6"><img class="lg" src="assets/logos/on-sdit-tout-clair.webp" alt=""><span class="txt">On s'dit tout !</span></a><a href="#e6"><img class="lg" src="assets/logos/parlons-mieux-icone.webp" alt=""><span class="txt">Parlons mieux</span></a><a class="ici" href="#e6"><svg class="pi"><use href="#i-cal"/></svg><span class="txt">Calendrier</span></a><a href="#e6"><svg class="pi"><use href="#i-sac"/></svg><span class="txt">Boutique</span></a><a href="#e6"><svg class="pi"><use href="#i-liv"/></svg><span class="txt">Histoire</span></a></nav></div>
-<div class="faux-texte"><h2>Elle flotte, mais elle reste franche.</h2></div></div></section>
-
-<section class="essai" id="e7"><header><b>7 · Flottante en Liquid Glass</b><span>verre bien fait</span><p>Un verre épais : flou fort, couleurs renforcées, reflet en haut, bord lumineux et ombre douce. À regarder sur le fond coloré.</p></header>
-<div class="scene photo"><div class="b7"><a class="marque" href="#e7"><img src="assets/logos/en-nuances-noir.svg" alt="En nuances"></a><nav class="nv"><a href="#e7"><img class="lg" src="assets/logos/on-sdit-tout-clair.webp" alt=""><span class="txt">On s'dit tout !</span></a><a href="#e7"><img class="lg" src="assets/logos/parlons-mieux-icone.webp" alt=""><span class="txt">Parlons mieux</span></a><a class="ici" href="#e7"><svg class="pi"><use href="#i-cal"/></svg><span class="txt">Calendrier</span></a><a href="#e7"><svg class="pi"><use href="#i-sac"/></svg><span class="txt">Boutique</span></a><a href="#e7"><svg class="pi"><use href="#i-liv"/></svg><span class="txt">Histoire</span></a></nav></div>
-<div class="faux-texte"><h2>Du verre, pas du voile.</h2></div></div></section>
-
-<section class="essai" id="e8"><header><b>8 · Seulement les vrais logos</b><span>pas de texte tapé</span><p>On s'dit tout ! et Parlons mieux apparaissent avec leur vrai logo et leur vrai texte ; les autres liens gardent un pictogramme et un mot en Super Dream.</p></header>
-<div class="scene creme"><div class="b8"><a class="marque" href="#e8"><img src="assets/logos/en-nuances-noir.svg" alt="En nuances"></a><nav class="nv"><a href="#e8" aria-label="On s'dit tout !"><img class="lg osdt" src="assets/logos/on-se-dit-tout.webp" alt="On s'dit tout !"></a><a href="#e8" aria-label="Parlons mieux"><img class="lg pm" src="assets/logos/parlons-mieux-logo-violet.png" alt="Parlons mieux"></a><a class="ici" href="#e8"><svg class="pi"><use href="#i-cal"/></svg><span class="mot">Calendrier</span></a><a href="#e8"><svg class="pi"><use href="#i-sac"/></svg><span class="mot">Boutique</span></a><a href="#e8"><svg class="pi"><use href="#i-liv"/></svg><span class="mot">Histoire</span></a></nav></div>
-<div class="faux-texte"><h2>Chaque marque avec sa vraie signature.</h2></div></div></section>
-
-<section class="essai" id="e9"><header><b>9 · Capsule de nuit, parapluie au centre</b><span>flottante</span><p>Une capsule bleu nuit qui flotte ; le parapluie déborde au milieu, dans un rond crème, et tourne au survol.</p></header>
-<div class="scene photo"><div class="b9"><nav class="nv g"><a href="#e9"><img class="lg" src="assets/logos/on-sdit-tout-sombre.webp" alt=""><span class="txt">On s'dit tout !</span></a><a href="#e9"><img class="lg" src="assets/logos/parlons-mieux-icone.webp" alt=""><span class="txt">Parlons mieux</span></a></nav><a class="centre" href="#e9" aria-label="En nuances"><img src="assets/symboles/parapluie.svg" alt=""></a><nav class="nv d"><a class="ici" href="#e9"><svg class="pi"><use href="#i-cal"/></svg><span class="txt">Calendrier</span></a><a href="#e9"><svg class="pi"><use href="#i-sac"/></svg><span class="txt">Boutique</span></a><a href="#e9"><svg class="pi"><use href="#i-liv"/></svg><span class="txt">Histoire</span></a></nav></div>
-<div class="faux-texte"><h2>Un point d'ancrage au milieu.</h2></div></div></section>
-
-<section class="essai" id="e10"><header><b>10 · Sombre, avec une lueur</b><span>pour le mode sombre</span><p>La page active s'allume d'une lueur rose et violette.</p></header>
-<div class="scene nuit"><div class="b10"><a class="marque" href="#e10"><img src="assets/logos/en-nuances-nacre.svg" alt="En nuances"></a><nav class="nv"><a href="#e10"><img class="lg" src="assets/logos/on-sdit-tout-sombre.webp" alt=""><span class="txt">On s'dit tout !</span></a><a class="ici" href="#e10"><img class="lg" src="assets/logos/parlons-mieux-icone.webp" alt=""><span class="txt">Parlons mieux</span></a><a href="#e10"><svg class="pi"><use href="#i-cal"/></svg><span class="txt">Calendrier</span></a><a href="#e10"><svg class="pi"><use href="#i-sac"/></svg><span class="txt">Boutique</span></a><a href="#e10"><svg class="pi"><use href="#i-liv"/></svg><span class="txt">Histoire</span></a></nav></div>
-<div class="faux-texte" style="color:#fff"><h2>La nuit, en nuances.</h2></div></div></section>
-
 <section class="essai" id="pictos"><header><b>Les nouveaux pictogrammes</b><span>dégradés, contour d'encre, reflets</span><p>Dessinés pour le site : chaque picto a son dégradé, un contour d'encre, un petit reflet et un détail (le ruban du cadeau, le cœur du sac, le marque-page du livre, le cœur de la bulle).</p></header>
 <div class="galerie">
 <div class="case"><svg class="pi" style="width:84px;height:84px"><use href="#i-cal"/></svg><b>Le calendrier</b><small>cadeau rouge, ruban vert, nœud doré</small></div>
@@ -229,7 +118,6 @@ border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,
 <div class="case"><svg class="pi" style="width:84px;height:84px"><use href="#i-liv"/></svg><b>Notre histoire</b><small>livre ouvert et marque-page</small></div>
 <div class="case"><svg class="pi" style="width:84px;height:84px"><use href="#i-bul"/></svg><b>Contact</b><small>bulle rose avec un cœur</small></div>
 </div></section>
-
 <section class="essai" id="boutons"><header><b>La galerie de boutons</b><span>clique sur chacun</span><p>Douze styles, chacun avec sa propre réaction au clic. Dis-moi les numéros que tu préfères.</p></header>
 <div class="galerie">
 <div class="case"><button class="k k1">Je m'inscris</button><small>1 · Rétro pop (actuel) : s'enfonce</small></div>
@@ -247,13 +135,91 @@ border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,
 </div></section>
 </main>
 <script>
+(function(){
+"use strict";
+var R=document.documentElement;
+var IMG=["img/versions/v9-17.jpg","img/versions/v9-16.jpg","img/versions/v9-14.jpg"];
+function contenu(){return '<div class="contenu"><div class="grand">Parler, écouter, et mettre des nuances.</div><img src="'+IMG[0]+'" alt="" loading="lazy"><div class="tuiles"><i style="background:#FFE45E"></i><i style="background:#FF8CFF"></i><i style="background:#9DB9FF"></i><i style="background:#3FCB93"></i><i style="background:#FE9951"></i><i style="background:#A100FF"></i></div><p>Le contenu de la page défile sous la barre : regarde comme elle réagit aux couleurs qui passent dessous.</p><img src="'+IMG[1]+'" alt="" loading="lazy"><div class="grand" style="background:#2A0B3D">24 petits pas</div><img src="'+IMG[2]+'" alt="" loading="lazy"></div>';}
+function nav(vrais,qui){
+  var a=[];
+  if(qui!=="d"){a.push(vrais?'<a href="#" aria-label="On s\'dit tout !"><img class="vl-osdt" src="assets/logos/on-se-dit-tout.webp" alt=""></a>':'<a href="#"><img class="ic" src="assets/logos/on-sdit-tout-clair.webp" alt=""><span class="txt">On s\'dit tout !</span></a>');
+    a.push(vrais?'<a href="#" aria-label="Parlons mieux"><img class="vl-pm" data-pm src="assets/logos/parlons-mieux-logo-violet.png" alt=""></a>':'<a href="#"><img class="ic" src="assets/logos/parlons-mieux-icone.webp" alt=""><span class="txt">Parlons mieux</span></a>');}
+  if(qui!=="g"){a.push('<a href="#" class="ici"><svg class="pi"><use href="#i-cal"/></svg><span class="txt">Calendrier</span></a>');
+    a.push('<a href="#"><svg class="pi"><use href="#i-sac"/></svg><span class="txt">Boutique</span></a>');
+    a.push('<a href="#"><svg class="pi"><use href="#i-liv"/></svg><span class="txt">Histoire</span></a>');}
+  return a.join("");
+}
+function marque(c,fonce){
+  var para=c.para, src=para?(fonce?"assets/logos/parapluie-nacre.svg":"assets/logos/parapluie-noir.svg"):(fonce?"assets/logos/en-nuances-nacre.svg":"assets/logos/en-nuances-noir.svg");
+  return '<a class="marque" href="#" aria-label="En nuances"><img class="'+(para?"para":"logo")+'" data-auto="'+(c.auto?1:0)+'" data-para="'+(para?1:0)+'" src="'+src+'" alt=""></a>';
+}
+function barre(c){
+  var sombre=R.getAttribute("data-mode")==="sombre";
+  var fonce=typeof c.fonce==="function"?c.fonce(sombre):!!c.fonce;
+  var cls="barre "+(c.centre?"centre":"gauche")+(c.flotte?" flotte":"")+(fonce?" t-fonce":" t-clair");
+  var st="--h:"+(c.h||64)+"px;"+(typeof c.style==="function"?c.style(sombre):c.style);
+  var inner=c.centre?'<nav class="nv g">'+nav(c.vrais,"g")+'</nav>'+marque(c,fonce)+'<nav class="nv d">'+nav(c.vrais,"d")+'</nav>':marque(c,fonce)+'<nav class="nv">'+nav(c.vrais)+'</nav>';
+  return '<header class="'+cls+'" style="'+st+'">'+inner+'</header>';
+}
+/* Verre : ombre et reflet communs */
+function verre(op,flou,bord,r,clairFonce){return function(s){var f=s?"20,24,64":"255,255,255";return "background:linear-gradient(180deg,rgba("+f+","+(op+.12)+"),rgba("+f+","+op+"));-webkit-backdrop-filter:blur("+flou+"px) saturate(1.8);backdrop-filter:blur("+flou+"px) saturate(1.8);border:"+bord(s)+";border-radius:"+r+"px;box-shadow:inset 0 1px 0 rgba(255,255,255,"+(s?.25:.9)+"),0 16px 36px -16px rgba(0,0,0,"+(s?.8:.45)+");"};}
+var fin=function(s){return "1px solid rgba(255,255,255,"+(s?.22:.7)+")"},sansb=function(){return "0"},encre=function(s){return "2px solid "+(s?"#000":"#2A0B3D")},degr=function(){return "2px solid transparent;background-clip:padding-box"};
+var B=[
+ {g:"Classiques",t:"Actuelle",n:"La barre en ligne aujourd'hui.",style:function(s){return "background:"+(s?"#141A44":"#F6ECFF")+";border-bottom:1px solid rgba(42,11,61,.15)"},fonce:function(s){return s}},
+ {g:"Classiques",t:"Plus fine",n:"48 pixels de haut, logos plus petits.",h:48,style:function(s){return "background:"+(s?"#141A44":"#F6ECFF")},fonce:function(s){return s}},
+ {g:"Classiques",t:"Haute et généreuse",n:"80 pixels, le logo prend sa place.",h:80,style:function(s){return "background:"+(s?"#141A44":"#FFFDF4")+";border-bottom:2.5px solid #2A0B3D"},fonce:function(s){return s}},
+ {g:"Classiques",t:"Bleu nuit",n:"Toujours foncée, logo nacré.",fonce:true,style:"background:#0D1238"},
+ {g:"Classiques",t:"Encre",n:"Prune très foncée, liens blancs.",fonce:true,style:"background:#2A0B3D"},
+ {g:"Classiques",t:"Dégradé pop",n:"Le dégradé des boutons, sur toute la barre.",fonce:true,style:"background:linear-gradient(105deg,#FE9951,#FB4E5F 45%,#F5257E 75%,#A100FF)"},
+ {g:"Logo au centre",t:"Logo complet au centre",n:"Le vrai logo au milieu, les liens de chaque côté.",centre:true,style:function(s){return "background:"+(s?"#141A44":"#fff")+";border-bottom:2.5px solid #2A0B3D"},fonce:function(s){return s}},
+ {g:"Logo au centre",t:"Parapluie au centre, il tourne",n:"Le vrai parapluie du logo, seul, au centre : il fait un tour au survol.",centre:true,para:true,style:function(s){return "background:"+(s?"#141A44":"#F6ECFF")},fonce:function(s){return s}},
+ {g:"Logo au centre",t:"Parapluie au centre, capsule de nuit",n:"Capsule bleu nuit flottante, parapluie nacré au centre.",centre:true,para:true,flotte:true,fonce:true,style:"background:#0D1238;border-radius:999px;box-shadow:0 8px 0 #000"},
+ {g:"Logo au centre",t:"Logo au centre, flottante pop",n:"Crème, contour d'encre, ombre pleine.",centre:true,flotte:true,style:function(s){return "background:"+(s?"#1E2766":"#FFFDF4")+";border:3px solid "+(s?"#000":"#2A0B3D")+";border-radius:26px;box-shadow:6px 6px 0 "+(s?"#000":"#2A0B3D")},fonce:function(s){return s}},
+ {g:"Parapluie à gauche",t:"Parapluie seul à gauche",n:"Le vrai parapluie du logo, sans les lettres.",para:true,style:function(s){return "background:"+(s?"#141A44":"#fff")+";border-bottom:1px solid rgba(42,11,61,.12)"},fonce:function(s){return s}},
+ {g:"Parapluie à gauche",t:"Parapluie, barre fine en encre",n:"Fine et foncée.",para:true,h:50,fonce:true,style:"background:#2A0B3D"},
+ {g:"Flottantes pleines",t:"Flottante pop crème",n:"Pleine, sans transparence, contour d'encre et ombre pleine.",flotte:true,style:function(s){return "background:"+(s?"#1E2766":"#FFFDF4")+";border:3px solid "+(s?"#000":"#2A0B3D")+";border-radius:26px;box-shadow:6px 6px 0 "+(s?"#000":"#2A0B3D")},fonce:function(s){return s}},
+ {g:"Flottantes pleines",t:"Flottante jaune soleil",n:"Le jaune des bulles d'On s'dit tout !",flotte:true,style:"background:#FFE45E;border:3px solid #2A0B3D;border-radius:22px;box-shadow:5px 5px 0 #2A0B3D"},
+ {g:"Flottantes pleines",t:"Flottante capsule",n:"Entièrement arrondie, compacte.",flotte:true,h:56,style:function(s){return "background:"+(s?"#1E2766":"#fff")+";border:2.5px solid "+(s?"#000":"#2A0B3D")+";border-radius:999px;box-shadow:0 6px 0 "+(s?"#000":"#2A0B3D")},fonce:function(s){return s}},
+ {g:"Vrais logos",t:"Vrais logos, barre claire",n:"On s'dit tout ! et Parlons mieux avec leur vrai logo et leur vrai texte.",vrais:true,h:70,style:"background:#fff;border-bottom:2.5px solid #2A0B3D"},
+ {g:"Vrais logos",t:"Vrais logos, flottante pop",n:"Les vrais logos dans la flottante crème.",vrais:true,flotte:true,h:70,style:"background:#FFFDF4;border:3px solid #2A0B3D;border-radius:26px;box-shadow:6px 6px 0 #2A0B3D"},
+ {g:"Vrais logos",t:"Vrais logos, logo au centre",n:"Le logo En nuances au milieu, les vrais logos à gauche.",vrais:true,centre:true,h:70,style:"background:#F6ECFF"},
+ {g:"Liquid Glass",t:"Verre très léger · 10 %",n:"Presque invisible, flou moyen, contour fin.",flotte:true,fonce:function(s){return s},style:verre(.10,18,fin,28)},
+ {g:"Liquid Glass",t:"Verre léger · 25 %",n:"Le contenu se devine bien derrière.",flotte:true,fonce:function(s){return s},style:verre(.25,22,fin,28)},
+ {g:"Liquid Glass",t:"Verre dense · 45 %",n:"Plus lisible, couleurs adoucies.",flotte:true,fonce:function(s){return s},style:verre(.45,26,fin,28)},
+ {g:"Liquid Glass",t:"Verre presque plein · 65 %",n:"Le plus lisible des verres.",flotte:true,fonce:function(s){return s},style:verre(.65,30,fin,28)},
+ {g:"Liquid Glass",t:"Verre, flou faible",n:"25 %, flou de 6 pixels : le contenu reste net derrière.",flotte:true,fonce:function(s){return s},style:verre(.25,6,fin,28)},
+ {g:"Liquid Glass",t:"Verre, flou très fort",n:"25 %, flou de 44 pixels : un verre dépoli.",flotte:true,fonce:function(s){return s},style:verre(.25,44,fin,28)},
+ {g:"Liquid Glass",t:"Verre sans contour",n:"Aucun bord, seulement le reflet.",flotte:true,fonce:function(s){return s},style:verre(.3,24,sansb,28)},
+ {g:"Liquid Glass",t:"Verre au contour d'encre",n:"Le verre avec le contour épais des logos.",flotte:true,fonce:function(s){return s},style:verre(.3,24,encre,28)},
+ {g:"Liquid Glass",t:"Verre capsule",n:"Entièrement arrondi.",flotte:true,h:58,fonce:function(s){return s},style:verre(.3,24,fin,999)},
+ {g:"Liquid Glass",t:"Verre coins doux",n:"Coins à 14 pixels, plus carré.",flotte:true,fonce:function(s){return s},style:verre(.3,24,fin,14)},
+ {g:"Liquid Glass",t:"Verre pleine largeur",n:"Collé en haut, sur toute la largeur.",fonce:function(s){return s},style:function(s){return verre(.3,24,sansb,0)(s)+"border-bottom:1px solid rgba(255,255,255,.6)"}},
+ {g:"Liquid Glass",t:"Verre fin · 48 px",n:"Verre léger et bas.",flotte:true,h:48,fonce:function(s){return s},style:verre(.3,22,fin,999)},
+ {g:"Liquid Glass",t:"Verre haut · 80 px",n:"Verre généreux.",flotte:true,h:80,fonce:function(s){return s},style:verre(.3,22,fin,30)},
+ {g:"Liquid Glass",t:"Verre teinté rose",n:"Une pointe de rose dans le verre.",flotte:true,style:"background:linear-gradient(180deg,rgba(255,140,198,.42),rgba(245,37,126,.18));-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border:1px solid rgba(255,255,255,.7);border-radius:28px;box-shadow:inset 0 1px 0 #fff,0 16px 36px -16px rgba(161,0,255,.5)"},
+ {g:"Liquid Glass",t:"Verre, parapluie au centre",n:"Le vrai parapluie au milieu d'une capsule de verre.",flotte:true,centre:true,para:true,h:60,fonce:function(s){return s},style:verre(.3,24,fin,999)},
+ {g:"Liquid Glass",t:"Verre, vrais logos",n:"Les vrais logos dans le verre.",flotte:true,vrais:true,h:70,fonce:function(s){return s},style:verre(.35,24,fin,28)}
+];
+var liste=document.getElementById("liste"),filtres=document.getElementById("filtres"),groupe="Tous";
+function dessiner(){
+  liste.innerHTML=B.map(function(c,i){if(groupe!=="Tous"&&c.g!==groupe)return"";return '<section class="essai" id="b'+(i+1)+'"><header><b>'+(i+1)+' · '+c.t+'</b><span>'+c.g+'</span><p>'+c.n+'</p></header><div class="ecran">'+barre(c)+contenu()+'</div></section>';}).join("");
+  if(R.getAttribute("data-mode")==="sombre")liste.querySelectorAll("[data-pm]").forEach(function(i){i.src="assets/logos/parlons-mieux-logo-blanc.png"});
+  liste.querySelectorAll(".barre").forEach(function(b){if(b.classList.contains("t-fonce"))b.querySelectorAll("[data-pm]").forEach(function(i){i.src="assets/logos/parlons-mieux-logo-blanc.png"})});
+}
+var gs=["Tous"];B.forEach(function(c){if(gs.indexOf(c.g)<0)gs.push(c.g)});
+filtres.innerHTML=gs.map(function(g){return '<button type="button" data-g="'+g+'" aria-pressed="'+(g==="Tous")+'">'+g+'</button>'}).join("");
+filtres.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;groupe=b.dataset.g;filtres.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});dessiner()});
+var m=document.getElementById("mode");
+m.addEventListener("click",function(){var s=R.getAttribute("data-mode")!=="sombre";R.setAttribute("data-mode",s?"sombre":"clair");m.setAttribute("aria-pressed",String(s));m.textContent=s?"☀️ Mode clair":"🌙 Mode sombre";dessiner()});
+liste.addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;e.preventDefault();var b=a.closest(".barre");if(b&&a.closest(".nv")){b.querySelectorAll(".nv a").forEach(function(x){x.classList.remove("ici")});a.classList.add("ici")}});
+dessiner();
 document.querySelectorAll(".k").forEach(function(b){b.addEventListener("click",function(e){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   var c=["#FE9951","#F5257E","#A100FF","#FFE45E","#3FCB93"];
   for(var i=0;i<14;i++){var s=document.createElement("span");s.className="etincelle";s.style.background=c[i%5];s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.appendChild(s);
     var a=Math.random()*6.28,d=40+Math.random()*60;s.animate([{transform:"translate(-50%,-50%)",opacity:1},{transform:"translate("+Math.cos(a)*d+"px,"+Math.sin(a)*d+"px) scale(.3)",opacity:0}],{duration:600+Math.random()*300,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=function(){this.effect.target.remove()};}
 });});
-document.querySelectorAll(".nv a,.marque,.centre,.rond,.seul").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var n=a.closest(".nv");if(n){n.parentElement.querySelectorAll(".nv a").forEach(function(x){x.classList.remove("ici")});a.classList.add("ici");}});});
+})();
 </script>
 </body>
 </html>

@@ -1,8 +1,9 @@
 /* Site bêta : le panneau Atelier. Les choix restent sur cet appareil (localStorage). */
 (function(){
   "use strict";
+  var gf=document.createElement("link");gf.rel="stylesheet";gf.href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Titan+One&family=Shrikhand&family=Chicle&family=Chango&family=Caprasimo&family=Sigmar&family=Bagel+Fat+One&family=Modak&family=Luckiest+Guy&family=Chewy&family=Gluten:wght@700&family=Sniglet:wght@700&family=Grandstander:wght@700&family=Rammetto+One&family=Cherry+Bomb+One&family=Bowlby+One&family=Fredoka:wght@700&family=Baloo+2:wght@700&display=swap";document.head.appendChild(gf);
   var R=document.documentElement,K="en-nuances-beta";
-  var POL=["Super Dream","Super Golden","Super Maples","Super Nugget","Nougat","Matcha Cih","Super Funtime","Super Fashion","Super Basic","Super Funky","Super Joyful","Super Theory","Matcha Style"];
+  var POL=["Super Dream"].concat(["Lilita One", "Titan One", "Shrikhand", "Chicle", "Chango", "Caprasimo", "Sigmar", "Bagel Fat One", "Modak", "Luckiest Guy", "Chewy", "Gluten", "Sniglet", "Grandstander", "Rammetto One", "Cherry Bomb One", "Bowlby One", "Fredoka", "Baloo 2"]);
   var CH={titre:{l:"Police des grands titres",o:[["","Super Dream (actuelle)"]].concat(POL.slice(1).map(function(p){return[p,p]}))},
           sous:{l:"Police des sous-titres",o:[["","Poppins (actuelle)"]].concat(POL.map(function(p){return[p,p]}))},
           barre:{l:"La barre",o:[["","Actuelle"],["fine","Plus fine"],["pop","Flottante pleine, rétro pop"],["verre","Flottante en Liquid Glass"],["sombre","Bleu nuit"],["centre","Logo au centre"]]},
@@ -10,8 +11,8 @@
           pictos:{l:"Pictogrammes",o:[["","Actuels (au trait)"],["travailles","Travaillés (dégradés, encre)"]]}};
   var v={};try{v=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
   function appliquer(){
-    R.toggleAttribute("data-b-titre",!!v.titre);R.style.setProperty("--b-titre",v.titre?'"B '+v.titre+'"':"");
-    R.toggleAttribute("data-b-sous",!!v.sous);R.style.setProperty("--b-sous",v.sous?'"B '+v.sous+'"':"");
+    R.toggleAttribute("data-b-titre",!!v.titre);R.style.setProperty("--b-titre",v.titre?'"'+v.titre+'"':"");
+    R.toggleAttribute("data-b-sous",!!v.sous);R.style.setProperty("--b-sous",v.sous?'"'+v.sous+'"':"");
     ["barre","logos","pictos"].forEach(function(k){v[k]?R.setAttribute("data-b-"+k,v[k]):R.removeAttribute("data-b-"+k)});
     try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}
   }
@@ -36,7 +37,7 @@
   p.innerHTML=h;document.body.appendChild(p);
   document.body.insertAdjacentHTML("beforeend",'<div class="b-bandeau">Site bêta · essais</div>');
   var boite=p.querySelector(".b-boite"),bouton=p.querySelector(":scope>button"),ap=p.querySelector("[data-apercu]");
-  function apercu(){ap.style.fontFamily=v.titre?'"B '+v.titre+'"':'"Super Dream"'}
+  function apercu(){ap.style.fontFamily=v.titre?'"'+v.titre+'"':'"Super Dream"'}
   apercu();
   bouton.addEventListener("click",function(){boite.hidden=!boite.hidden;bouton.setAttribute("aria-expanded",String(!boite.hidden))});
   p.querySelectorAll("select").forEach(function(s){s.addEventListener("change",function(){v[s.dataset.k]=s.value;appliquer();apercu()})});
