@@ -16,7 +16,7 @@
     document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta){ meta.setAttribute("content", t === "dark" ? "#0D1238" : "#FBF3D5"); });
   }
   var clairSeul = racine.getAttribute("data-clair-seul") === "oui";
-  appliquer(clairSeul ? "light" : (racine.getAttribute("data-theme") || "dark"));
+  appliquer(clairSeul ? "light" : (racine.getAttribute("data-theme") || "light"));
   if(bouton && !clairSeul) bouton.addEventListener("click", function(){
     var t = racine.getAttribute("data-theme") === "dark" ? "light" : "dark";
     appliquer(t);

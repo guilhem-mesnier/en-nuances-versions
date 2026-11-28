@@ -838,3 +838,5 @@ body.page-legale .tableau-defile{border:2.5px solid #2A0B3D;border-radius:22px;b
 @media (max-width:420px){.ct-titre{font-size:2.5rem!important}}
 .fo-choix legend{float:left;width:100%;display:flex;align-items:center;gap:.2rem;flex-wrap:wrap}.fo-choix legend+label{clear:both}
 .nav .nav-pi{width:28px;height:28px;flex:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.nav a:hover .nav-pi{transform:rotate(-8deg) scale(1.12)}
+/* 9.19 : liens de la barre centrés entre le logo et le bouton clair/sombre ; marque et liens centrés en hauteur */
+@media (min-width:1241px){.entete .enveloppe{align-items:center}.entete .nav{margin-left:auto;margin-right:auto}.entete .nav ul{align-items:center}.entete .outils{margin-left:0}}
