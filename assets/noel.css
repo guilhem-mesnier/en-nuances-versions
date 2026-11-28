@@ -402,3 +402,7 @@ body.noel-page .marque::before{content:"";position:absolute;left:20%;top:16px;wi
 body.noel-page .marque::after{left:20.5%!important;width:38.5%!important;top:-6px!important;height:25px!important;background:url(neige-parapluie.svg?v=916) center/100% 100% no-repeat!important;filter:drop-shadow(0 1px 1.5px rgba(60,90,170,.3))!important;transform:none!important}
 body.noel-page .marque::after{left:21.4%!important;width:36%!important;top:2.4px!important;height:20px!important;background-image:url(neige-parapluie.svg?v=916b)!important}
 body.noel-page .marque::after{left:0!important;top:0!important;width:100%!important;height:100%!important;background:url(neige-parapluie.svg?v=916d) center/100% 100% no-repeat!important;filter:drop-shadow(0 .6px .8px rgba(70,100,180,.45))!important}
+/* 9.17 : le vrai logo enneigé de Guilhem dans la barre du calendrier (remplace la neige dessinée) */
+body.noel-page .marque::after,body.noel-page .marque::before{display:none!important}
+body.noel-page .marque img.logo-clair{content:url(logos/en-nuances-enneige.webp);width:auto!important;height:58px!important;max-width:none}
+@media (max-width:600px){body.noel-page .marque img.logo-clair{height:44px!important}}
