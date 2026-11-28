@@ -1,9 +1,9 @@
 /* Site bêta : le panneau Atelier. Les choix restent sur cet appareil (localStorage). */
 (function(){
   "use strict";
-  var gf=document.createElement("link");gf.rel="stylesheet";gf.href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Titan+One&family=Shrikhand&family=Chicle&family=Chango&family=Caprasimo&family=Sigmar&family=Bagel+Fat+One&family=Modak&family=Luckiest+Guy&family=Chewy&family=Gluten:wght@700&family=Sniglet:wght@700&family=Grandstander:wght@700&family=Rammetto+One&family=Cherry+Bomb+One&family=Bowlby+One&family=Fredoka:wght@700&family=Baloo+2:wght@700&display=swap";document.head.appendChild(gf);
+  var gf=document.createElement("link");gf.rel="stylesheet";gf.href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Titan+One&family=Shrikhand&family=Chicle&family=Chango&family=Caprasimo&family=Sigmar&family=Bagel+Fat+One&family=Modak&family=Luckiest+Guy&family=Chewy&family=Gluten:wght@700&family=Sniglet:wght@700&family=Grandstander:wght@700&family=Rammetto+One&family=Cherry+Bomb+One&family=Bowlby+One&family=Fredoka:wght@700&family=Baloo+2:wght@700&family=DynaPuff:wght@700&family=Mochiy+Pop+One&family=Paytone+One&family=Rubik+Bubbles&family=Coiny&display=swap";document.head.appendChild(gf);
   var R=document.documentElement,K="en-nuances-beta";
-  var POL=["Super Dream"].concat(["Lilita One", "Titan One", "Shrikhand", "Chicle", "Chango", "Caprasimo", "Sigmar", "Bagel Fat One", "Modak", "Luckiest Guy", "Chewy", "Gluten", "Sniglet", "Grandstander", "Rammetto One", "Cherry Bomb One", "Bowlby One", "Fredoka", "Baloo 2"]);
+  var POL=["Super Dream"].concat(["DynaPuff", "Fredoka", "Coiny", "Cherry Bomb One", "Grandstander", "Mochiy Pop One", "Paytone One", "Rubik Bubbles", "Lilita One", "Titan One", "Shrikhand", "Chicle", "Chango", "Caprasimo", "Sigmar", "Bagel Fat One", "Modak", "Luckiest Guy", "Chewy", "Gluten", "Sniglet", "Rammetto One", "Bowlby One", "Baloo 2"]);
   var CH={titre:{l:"Police des grands titres",o:[["","Super Dream (actuelle)"]].concat(POL.slice(1).map(function(p){return[p,p]}))},
           sous:{l:"Police des sous-titres",o:[["","Poppins (actuelle)"]].concat(POL.map(function(p){return[p,p]}))},
           barre:{l:"La barre",o:[["","Actuelle"],["fine","Plus fine"],["pop","Flottante pleine, rétro pop"],["verre","Flottante en Liquid Glass"],["sombre","Bleu nuit"],["centre","Logo au centre"]]},
