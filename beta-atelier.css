@@ -1,0 +1,59 @@
+/* Site bêta d'En nuances : panneau Atelier et variantes à l'essai */
+@font-face{font-family:"B Super Dream";src:url(assets/fonts/super-dream.woff2) format("woff2")}
+@font-face{font-family:"B Super Golden";src:url(beta-polices/super-golden.woff2) format("woff2")}
+@font-face{font-family:"B Super Maples";src:url(beta-polices/super-maples.woff2) format("woff2")}
+@font-face{font-family:"B Super Nugget";src:url(beta-polices/super-nugget.woff2) format("woff2")}
+@font-face{font-family:"B Nougat";src:url(beta-polices/nougat.woff2) format("woff2")}
+@font-face{font-family:"B Matcha Cih";src:url(beta-polices/matcha-cih.woff2) format("woff2")}
+@font-face{font-family:"B Super Funtime";src:url(beta-polices/super-funtime.woff2) format("woff2")}
+@font-face{font-family:"B Super Fashion";src:url(beta-polices/super-fashion.woff2) format("woff2")}
+@font-face{font-family:"B Super Basic";src:url(beta-polices/super-basic.woff2) format("woff2")}
+@font-face{font-family:"B Super Funky";src:url(beta-polices/super-funky.woff2) format("woff2")}
+@font-face{font-family:"B Super Joyful";src:url(beta-polices/super-joyful.woff2) format("woff2")}
+@font-face{font-family:"B Super Theory";src:url(beta-polices/super-theory.woff2) format("woff2")}
+@font-face{font-family:"B Matcha Style";src:url(beta-polices/matcha-style.woff2) format("woff2")}
+html[data-b-titre] main h1,html[data-b-titre] main h2,html[data-b-titre] .ct-grande h3,html[data-b-titre] .hi-personne h3{font-family:var(--b-titre),"Super Dream",sans-serif!important}
+html[data-b-sous] main h3,html[data-b-sous] .surtitre,html[data-b-sous] .hi-quand,html[data-b-sous] .ct-sur,html[data-b-sous] .fo-sur{font-family:var(--b-sous),"Poppins",sans-serif!important;font-weight:400!important;letter-spacing:.01em}
+/* Barres */
+html[data-b-barre="fine"] .entete .enveloppe{min-height:3.2rem}
+html[data-b-barre="fine"] .marque img{height:30px!important;width:auto!important}
+html[data-b-barre="fine"] .nav a{padding:.35rem .7rem;font-size:.9rem}
+html[data-b-barre="fine"] .nav .nav-logo,html[data-b-barre="fine"] .nav .b-pi{width:20px;height:20px}
+html[data-b-barre="pop"] .entete,html[data-b-barre="verre"] .entete{background:transparent!important;border:0!important;padding:12px 16px 0}
+html[data-b-barre="pop"] .entete .enveloppe{background:#FFFDF4;border:3px solid #2A0B3D;border-radius:28px;box-shadow:7px 7px 0 #2A0B3D;padding:0 12px 0 20px}
+html[data-b-barre="pop"][data-theme="dark"] .entete .enveloppe{background:#1E2766;border-color:#000;box-shadow:7px 7px 0 #000}
+html[data-b-barre="verre"] .entete .enveloppe{position:relative;border-radius:30px;padding:0 12px 0 20px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.2));-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,0 18px 40px -16px rgba(42,11,61,.45)}
+html[data-b-barre="verre"][data-theme="dark"] .entete .enveloppe{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border-color:rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 40px -16px #000}
+html[data-b-barre="sombre"] .entete{background:#0D1238!important}
+html[data-b-barre="sombre"] .entete .nav a{color:#fff}
+html[data-b-barre="sombre"] .entete .logo-clair{display:none!important}
+html[data-b-barre="sombre"] .entete .logo-sombre{display:block!important}
+html[data-b-barre="centre"] .entete .enveloppe{display:grid;grid-template-columns:1fr auto 1fr}
+html[data-b-barre="centre"] .marque{grid-column:2;grid-row:1;justify-self:center}
+html[data-b-barre="centre"] .nav{grid-column:1/4;grid-row:1}
+html[data-b-barre="centre"] .nav ul{justify-content:space-between}
+html[data-b-barre="centre"] .nav li:nth-child(2){margin-right:auto;padding-right:180px}
+html[data-b-barre="centre"] .outils{grid-column:3;grid-row:1;justify-self:end;margin-right:-60px}
+html[data-b-barre="centre"] .marque:hover img{transform:rotate(-4deg) scale(1.05)}
+html[data-b-barre="centre"] .marque img{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+/* Vrais logos texte */
+html[data-b-logos="texte"] .nav a[href$="on-se-dit-tout.html"] span,html[data-b-logos="texte"] .nav a[href$="parlons-mieux.html"] span{display:none}
+html[data-b-logos="texte"] .nav a[href$="on-se-dit-tout.html"] .nav-logo{content:url(assets/logos/on-se-dit-tout.webp);width:auto;height:44px}
+html[data-b-logos="texte"] .nav a[href$="parlons-mieux.html"] .nav-logo{content:url(assets/logos/parlons-mieux-logo-violet.png);width:auto;height:26px;border-radius:0}
+html[data-b-logos="texte"][data-theme="dark"] .nav a[href$="parlons-mieux.html"] .nav-logo{content:url(assets/logos/parlons-mieux-logo-blanc.png)}
+/* Pictogrammes travaillés */
+.b-pi{width:28px;height:28px;flex:none;display:none}
+html[data-b-pictos="travailles"] .nav .b-pi{display:block}
+html[data-b-pictos="travailles"] .nav a:has(.b-pi) .nav-ic{display:none}
+/* Le panneau */
+.b-panneau{position:fixed;right:16px;bottom:16px;z-index:9999;font:500 14px/1.4 "Poppins",system-ui,sans-serif;color:#2A0B3D}
+.b-panneau>button{display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:2.5px solid #2A0B3D;background:linear-gradient(105deg,#FE9951,#F5257E 60%,#A100FF);color:#fff;font:700 15px "Poppins",sans-serif;box-shadow:4px 4px 0 #2A0B3D;cursor:pointer}
+.b-panneau>button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #2A0B3D}
+.b-boite{position:absolute;right:0;bottom:62px;width:min(340px,calc(100vw - 32px));max-height:min(78vh,640px);overflow:auto;padding:18px;border-radius:24px;background:#FFFDF4;border:2.5px solid #2A0B3D;box-shadow:8px 8px 0 #2A0B3D;display:grid;gap:14px}
+.b-boite[hidden]{display:none}
+.b-boite h3{margin:0;font:400 22px "Super Dream",sans-serif}
+.b-boite label{display:grid;gap:5px;font-weight:700}
+.b-boite select{font:500 14px "Poppins",sans-serif;padding:9px 12px;border-radius:14px;border:2px solid #2A0B3D;background:#fff;color:#2A0B3D}
+.b-boite .b-apercu{padding:10px 12px;border-radius:14px;background:#F6ECFF;font-size:22px;line-height:1.1}
+.b-boite .b-raz{justify-self:start;padding:8px 14px;border-radius:999px;border:2px solid #2A0B3D;background:#fff;font-weight:700;cursor:pointer}
+.b-bandeau{position:fixed;left:16px;bottom:16px;z-index:9998;padding:8px 14px;border-radius:999px;background:#2A0B3D;color:#FFE45E;font:700 12px "Poppins",sans-serif;letter-spacing:.08em;text-transform:uppercase}

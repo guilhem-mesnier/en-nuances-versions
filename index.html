@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Site En nuances, toutes les versions</title>
+<link rel="icon" href="assets/favicon-v2-blanc-64.png" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon-v2-noir-64.png" media="(prefers-color-scheme: light)">
+<style>
+@font-face{font-family:"Super Dream";src:url(assets/fonts/super-dream.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Poppins";font-weight:400;src:url(assets/fonts/poppins-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Poppins";font-weight:600;src:url(assets/fonts/poppins-SemiBold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Poppins";font-weight:700;src:url(assets/fonts/poppins-Bold.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;min-height:100dvh;color:#F7F2FF;font:17px/1.6 "Poppins",system-ui,sans-serif;background:#0D1238 radial-gradient(900px 520px at 12% -8%,rgba(245,37,126,.22),transparent 60%) no-repeat,radial-gradient(900px 560px at 92% 4%,rgba(47,168,255,.2),transparent 58%) no-repeat;background-attachment:fixed}
+main{max-width:1440px;margin:0 auto;padding:max(48px,env(safe-area-inset-top)) clamp(16px,4vw,56px) 72px}
+header{text-align:center;margin-bottom:44px}
+header img{width:104px;height:auto;animation:flotte 6s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-8px) rotate(-3deg)}}
+h1{font:400 clamp(2.4rem,6vw,4.6rem)/1.05 "Super Dream",sans-serif;margin:14px 0 10px;letter-spacing:.01em}
+h1 span{background:linear-gradient(100deg,#FE9951,#FB4E5F 35%,#F5257E 65%,#C77DFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0 auto 26px;max-width:640px;color:#D9D3F2;font-size:1.15rem}
+.boutons{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.boutons a{display:inline-flex;align-items:center;gap:.5rem;padding:14px 28px;border-radius:999px;font-weight:700;font-size:1.05rem;text-decoration:none;color:#fff;border:2.5px solid #000;box-shadow:5px 5px 0 #000;transition:transform .16s cubic-bezier(.3,1.6,.5,1),box-shadow .16s}
+.boutons a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #000}
+.boutons a:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.b1{background:linear-gradient(105deg,#FE9951,#FB4E5F 45%,#F5257E 75%,#A100FF)}
+.b2{background:#FFFDF4;color:#2A0B3D!important}
+.b3{background:linear-gradient(105deg,#2FA8FF,#7B5CFF)}
+.b4{background:#1E2766}
+.grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.carte{display:flex;flex-direction:column;border-radius:30px;overflow:hidden;background:#1A2150;border:2px solid rgba(255,255,255,.14);color:inherit;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.carte:hover,.carte:focus-visible{transform:translateY(-4px);border-color:#FF8CC6;box-shadow:0 18px 40px -18px rgba(245,37,126,.6);outline:0}
+.carte:active{transform:scale(.985)}
+.neuve{border-color:#FFC83D}
+.vue{display:block;aspect-ratio:16/10;overflow:hidden;background:#141A44;border-bottom:2px solid rgba(255,255,255,.1)}
+.vue img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.txt{display:flex;flex-direction:column;gap:6px;padding:22px 24px 28px}
+.num{font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFC83D}
+.txt strong{font-size:1.45rem;line-height:1.2}
+.txt small{color:#BDB6E0;font-size:1rem}
+.txt em{font-style:normal;font-size:1.02rem;color:#ECE7FF;margin-top:6px}
+footer{margin-top:44px;text-align:center;color:#BDB6E0;font-size:.95rem}
+@media(max-width:1100px){.grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.grille{grid-template-columns:1fr}.boutons a{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){header img{animation:none}.carte,.boutons a{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img src="assets/symboles/parapluie.svg" alt="">
+<h1>Site <span>En nuances</span></h1>
+<p>Choisis une version à regarder. Chaque carte dit ce qui a changé. Le contenu des cases du calendrier n'est jamais dans ces copies.</p>
+<div class="boutons">
+<a class="b1" href="derniere.html">Ouvrir la dernière version</a>
+<a class="b2" href="barres.html">Les barres de navigation</a>
+<a class="b3" href="beta/index.html">Le site bêta</a>
+<a class="b4" href="https://en-nuances.fr">Le vrai site en ligne</a>
+</div>
+</header>
+<div class="grille"><a class="carte neuve" href="v9-16/index.html"><span class="vue"><img src="img/versions/v9-16.jpg" alt="Aperçu de la version 9.16" loading="lazy"></span><span class="txt"><span class="num">Version 9.16</span><strong>Écris-nous, une idée, une réclamation et des titres Super Dream</strong><small>28 novembre 2026 à 1 h 19</small><em>Page Contact refaite (« Écris-nous ! » en lettres pop, bulles, six cartes qui mènent chacune quelque part, carte Collaborer retirée, bouton blanc réparé). Deux nouvelles pages avec un petit formulaire : « Une idée » et « Une réclamation » (sujet en pastilles, objet, message, confettis). Grands titres en Super Dream au lieu de Poppins ; pages légales en Super Golden, avec bandeau en dégradé, sommaire en pastilles numérotées et titres de section colorés. Notre histoire en rétro pop : aplats francs, contour d&#x27;encre, plus de transparence. Parapluie : milieu vert, poignée séparée. Calendrier : un cadeau dessiné à la place de la clé, contour doux au clic, vraie neige posée sur la toile du parapluie. Icône d&#x27;onglet plus grosse, noire en clair et blanche en sombre.</em></span></a><a class="carte" href="v9-14/index.html"><span class="vue"><img src="img/versions/v9-14.jpg" alt="Aperçu de la version 9.14" loading="lazy"></span><span class="txt"><span class="num">Version 9.14</span><strong>Titre réparé, ouverture en manteau de neige</strong><small>27 novembre 2026 à 21 h 37</small><em>Le titre « 24 petits pas » retrouve ses rayures rouge, blanc et vert dans les lettres (la 9.13 les étalait sur tout le cadre). Nouvelle ouverture du calendrier : nuit étoilée, traîneau illustré et manteau de neige qui monte, puis le rideau se lève (2,5 secondes). Un peu de neige posée sur le parapluie du logo, sur les pages du calendrier. Contour rouge et blanc façon sucre d&#x27;orge quand on clique dans un champ. Coins arrondis partout et petite animation au clic sur les boutons et les cartes.</em></span></a><a class="carte" href="v9-13/index.html"><span class="vue"><img src="img/versions/v9-13.jpg" alt="Aperçu de la version 9.13" loading="lazy"></span><span class="txt"><span class="num">Version 9.13</span><strong>Calendrier animé et Notre histoire réécrite</strong><small>27 novembre 2026 à 21 h 33</small><em>Ciel et neige fixes derrière toute la page du calendrier (fond continu), deux fois plus de flocons, étoiles qui scintillent, traîneau illustré avec Père Noël et trois rennes. Titre bariolé rouge et vert. Guirlande descendue pour ne plus être coupée. Notre histoire réécrite avec pictogrammes, cartes et portraits. Logo En nuances argenté sur Parlons mieux en mode sombre.</em></span></a><a class="carte" href="v9-12/index.html"><span class="vue"><img src="img/versions/v9-12.jpg" alt="Aperçu de la version 9.12" loading="lazy"></span><span class="txt"><span class="num">Version 9.12</span><strong>Nouvelle icône du site</strong><small>27 novembre 2026 à 21 h 17</small><em>Icône d&#x27;onglet : le parapluie noir en mode clair, blanc en mode sombre, plus gros. Icône du Dock et de l&#x27;écran d&#x27;accueil : parapluie noir sur fond crème. Retrait d&#x27;une copie de travail publiée par erreur.</em></span></a><a class="carte" href="v9-11/index.html"><span class="vue"><img src="img/versions/v9-11.jpg" alt="Aperçu de la version 9.11" loading="lazy"></span><span class="txt"><span class="num">Version 9.11</span><strong>Corrections du calendrier et Parlons mieux mauve</strong><small>27 novembre 2026 (reprise du ZIP de publication)</small><em>Sapins du décor derrière les boutons, ligne blanche du bouton rouge retirée, réglage pour que Safari n&#x27;assombrisse plus le calendrier. Parlons mieux en mauve clair ou violet sombre, logos des plateformes dans les boutons, vidéos YouTube au format vertical.</em></span></a><a class="carte" href="v9-2/index.html"><span class="vue"><img src="img/versions/v9-2.jpg" alt="Aperçu de la version 9.2" loading="lazy"></span><span class="txt"><span class="num">Version 9.2</span><strong>Première structure complète</strong><small></small><em>La première version complète conservée : accueil, On s&#x27;dit tout !, Parlons mieux, calendrier, boutique, Notre histoire, contact et pages légales.</em></span></a></div>
+<footer>De la plus récente à la plus ancienne. Pages non référencées par les moteurs de recherche.</footer>
+</main>
+</body>
+</html>

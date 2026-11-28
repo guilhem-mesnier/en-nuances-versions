@@ -1,0 +1,259 @@
+/* EN NUANCES · feuille de style (version 9, 27 novembre 2026)
+   Règle de Guilhem : texte blanc pur en mode sombre, noir pur en mode clair.
+   Jamais de gris pour le texte. Les couleurs ne servent qu'aux liens, boutons et décors. */
+
+@font-face{font-family:"Poppins";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/poppins-Regular.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/poppins-Italic.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:500;font-display:swap;src:url(fonts/poppins-Medium.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:600;font-display:swap;src:url(fonts/poppins-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:700;font-display:swap;src:url(fonts/poppins-Bold.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-weight:100 900;font-display:swap;src:url(fonts/fraunces-variable.woff2) format("woff2")}
+@font-face{font-family:"Bagel Fat One";font-weight:400;font-display:swap;src:url(fonts/bagel-fat-one.woff2) format("woff2")}
+
+/* ---------- Couleurs ---------- */
+:root,[data-theme="dark"]{
+  color-scheme:dark;
+  --fond:#0D1238;          /* bleu nuit de la charte, assombri */
+  --fond-2:#151C52;        /* surfaces */
+  --fond-3:#1E2766;
+  --texte:#FFFFFF;         /* blanc pur, toujours */
+  --lien:#7CC4FF;          /* bleu électrique clair, contraste 9:1 sur le bleu nuit */
+  --lien-survol:#FFFFFF;
+  --accent:#88CBEB;        /* bleu nacré */
+  --filet:rgba(255,255,255,.22);
+  --bouton-fond:#FFFFFF;
+  --bouton-texte:#0D1238;
+  --focus:#FFE45E;
+  --aide-fond:#FFE45E;
+  --aide-texte:#000000;
+  --ombre:0 18px 40px -18px rgba(0,0,0,.55);
+  --logo-clair:none;--logo-sombre:block;
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --fond:#FBF3D5;          /* crème de la charte */
+  --fond-2:#FFFDF4;
+  --fond-3:#F3E7BF;
+  --texte:#000000;         /* noir pur, toujours */
+  --lien:#0038E0;          /* bleu électrique, contraste 7,5:1 sur le crème */
+  --lien-survol:#000000;
+  --accent:#00609E;
+  --filet:rgba(0,0,0,.22);
+  --bouton-fond:#000000;
+  --bouton-texte:#FFFFFF;
+  --focus:#00609E;
+  --aide-fond:#542454;
+  --aide-texte:#FFFFFF;
+  --ombre:0 18px 40px -20px rgba(84,36,84,.35);
+  --logo-clair:block;--logo-sombre:none;
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:6rem}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:"Poppins",system-ui,sans-serif;font-size:1.0625rem;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+img,svg{max-width:100%;height:auto}
+::selection{background:var(--lien);color:var(--fond)}
+a{color:var(--lien);text-decoration-thickness:.08em;text-underline-offset:.2em}
+a:hover{color:var(--lien-survol)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1;font-weight:700;line-height:1.08;letter-spacing:-.015em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6.4vw,5.2rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.8rem);margin-top:0}
+h3{font-size:1.35rem;font-variation-settings:"opsz" 48,"SOFT" 100,"WONK" 0}
+p{margin:0 0 1em;max-width:68ch}
+.chapo{font-size:1.25rem;line-height:1.6}
+.mince{max-width:760px}
+.enveloppe{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.section{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.section+.section{border-top:1px solid var(--filet)}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.saut{position:absolute;left:1rem;top:-4rem;background:var(--bouton-fond);color:var(--bouton-texte);padding:.7rem 1.1rem;border-radius:999px;z-index:100;font-weight:600}
+.saut:focus{top:1rem}
+
+/* ---------- En-tête ---------- */
+.entete{position:sticky;top:0;z-index:50;background:var(--fond);border-bottom:1px solid var(--filet)}
+.entete .enveloppe{display:flex;align-items:center;gap:1rem;min-height:4.5rem}
+.marque{display:flex;align-items:center;flex:none}
+.marque img{height:38px;width:auto}
+.logo-sombre{display:var(--logo-sombre)}
+.logo-clair{display:var(--logo-clair)}
+.nav{margin-left:auto}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:.25rem;align-items:center}
+.nav a{display:block;white-space:nowrap;padding:.55rem .8rem;border-radius:999px;color:var(--texte);text-decoration:none;font-weight:500;font-size:.98rem}
+.nav a:hover,.nav a[aria-current="page"]{background:var(--fond-3)}
+.outils{display:flex;align-items:center;gap:.5rem}
+.btn-aide{display:inline-flex;align-items:center;gap:.4rem;background:var(--aide-fond);color:var(--aide-texte);font-weight:700;text-decoration:none;border-radius:999px;padding:.5rem .95rem;font-size:.95rem;white-space:nowrap}
+.btn-aide svg{width:18px;height:18px;flex:none}
+.btn-aide:hover{color:var(--aide-texte);filter:brightness(1.06)}
+.rond{display:inline-grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:999px;border:1px solid var(--filet);background:transparent;color:var(--texte);cursor:pointer;padding:0}
+.rond:hover{background:var(--fond-3)}
+.rond svg{width:1.25rem;height:1.25rem}
+.icone-soleil{display:none}
+[data-theme="dark"] .icone-soleil{display:block}
+[data-theme="dark"] .icone-lune{display:none}
+.btn-menu{display:none}
+@media (max-width:1240px){
+  .btn-menu{display:inline-grid}
+  .nav{position:fixed;inset:4.5rem 0 auto 0;background:var(--fond);border-bottom:1px solid var(--filet);display:none;max-height:calc(100vh - 4.5rem);overflow:auto}
+  .nav.ouvert{display:block}
+  .nav ul{flex-direction:column;align-items:stretch;padding:1rem 1.25rem 1.5rem;gap:.15rem}
+  .nav a{font-size:1.1rem;padding:.8rem 1rem}
+  .outils{margin-left:auto}
+}
+@media (max-width:420px){.btn-aide .long{display:none}}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:.75rem 1.4rem;border-radius:999px;font:600 1rem/1.2 "Poppins",sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--bouton-fond);background:var(--bouton-fond);color:var(--bouton-texte)}
+.btn:hover{color:var(--bouton-texte);transform:translateY(-1px)}
+.btn-contour{background:transparent;color:var(--texte)}
+.btn-contour:hover{color:var(--texte);background:var(--fond-3)}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;transform:none}
+.rangee{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+
+/* ---------- Héros ---------- */
+.heros{padding-block:clamp(3.5rem,9vw,7.5rem) clamp(3rem,7vw,5rem)}
+.heros .logo-grand{width:min(620px,100%);height:auto;margin-bottom:2.2rem}
+.heros h1{max-width:15ch}
+
+/* ---------- Les deux mondes ---------- */
+.mondes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:1.25rem}
+.monde{position:relative;display:flex;flex-direction:column;gap:1rem;padding:clamp(1.6rem,4vw,2.6rem);border-radius:28px;text-decoration:none;color:#FFFFFF;min-height:420px;overflow:hidden;box-shadow:var(--ombre)}
+.monde h2,.monde p{color:#FFFFFF}
+.monde .lien-fleche{margin-top:auto;font-weight:600;color:#FFFFFF}
+.monde img.signe{height:88px;width:auto;object-fit:contain;align-self:flex-start}
+.monde-pm{background:radial-gradient(120% 90% at 100% 0%,#A100FF 0%,transparent 55%),linear-gradient(160deg,#3B0A6E 0%,#1A0640 100%)}
+.monde-osdt{background:radial-gradient(110% 80% at 0% 100%,#00A0FF 0%,transparent 55%),linear-gradient(160deg,#5B17A8 0%,#2A0B5C 100%)}
+.monde-osdt h2{font-family:"Bagel Fat One",sans-serif;font-variation-settings:normal;font-weight:400;letter-spacing:0}
+.monde:hover{color:#FFFFFF;transform:translateY(-2px)}
+
+/* ---------- Encadrés ---------- */
+.encadre{border:1px solid var(--filet);background:var(--fond-2);border-radius:22px;padding:clamp(1.3rem,3vw,2rem)}
+.encadre>*:last-child{margin-bottom:0}
+.encadre-aide{background:var(--aide-fond);color:var(--aide-texte);border:none}
+.encadre-aide a,.encadre-aide h2,.encadre-aide h3,.encadre-aide p{color:var(--aide-texte)}
+.grille-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.25rem}
+.grille-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.25rem}
+
+/* ---------- Formulaires ---------- */
+.formulaire{display:grid;gap:1rem;max-width:560px}
+.champ{display:grid;gap:.35rem}
+.champ label{font-weight:600}
+.champ input{font:inherit;color:var(--texte);background:var(--fond);border:2px solid var(--filet);border-radius:14px;padding:.8rem 1rem;min-height:3rem}
+.champ input:focus{border-color:var(--focus);outline:none;box-shadow:0 0 0 3px var(--focus)}
+.case{display:flex;gap:.7rem;align-items:flex-start;font-size:.97rem}
+.case input{width:1.3rem;height:1.3rem;margin-top:.2rem;accent-color:var(--lien);flex:none}
+.pot-de-miel{position:absolute;left:-9999px}
+.message-formulaire{font-weight:600;min-height:1.5em}
+.message-formulaire[data-etat="erreur"]{text-decoration:underline wavy;text-underline-offset:.3em}
+.note{font-size:.93rem}
+
+/* ---------- Aide (numéros) ---------- */
+.numeros{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.numeros li{border:1px solid var(--filet);border-radius:18px;padding:1.1rem 1.2rem;background:var(--fond-2)}
+.numeros .num{display:block;font:700 1.7rem/1.1 "Poppins",sans-serif;letter-spacing:.01em;color:var(--texte);text-decoration:none;margin:.2rem 0 .35rem}
+.numeros .num:hover{text-decoration:underline}
+.numeros strong{display:block}
+.numeros .urgent{background:var(--aide-fond);border-color:transparent}
+.numeros .urgent,.numeros .urgent .num,.numeros .urgent strong{color:var(--aide-texte)}
+
+/* ---------- Textes longs (pages légales) ---------- */
+.texte-long h2{font-size:1.7rem;margin-top:2.6rem}
+.texte-long h3{margin-top:1.8rem}
+.texte-long ul{padding-left:1.2rem;max-width:68ch}
+.texte-long li{margin-bottom:.35rem}
+.maj{font-size:.95rem}
+table{border-collapse:separate;border-spacing:0;width:100%;border:1px solid var(--filet);border-radius:16px;overflow:hidden;margin:1rem 0 1.6rem}
+th,td{text-align:left;padding:.75rem 1rem;border-bottom:1px solid var(--filet);vertical-align:top}
+tr:last-child td{border-bottom:none}
+th{background:var(--fond-3)}
+.tableau-defile{overflow-x:auto}
+
+/* ---------- Calendrier ---------- */
+.semaines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+.semaine{border-radius:22px;padding:1.4rem;color:#000000}
+.semaine h3,.semaine p{color:#000000}
+.compteur{font:700 1.15rem/1.4 "Poppins",sans-serif}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.8rem}
+.case-jour{position:relative;aspect-ratio:1;border-radius:20px;border:none;cursor:pointer;font:700 2.2rem/1 "Fraunces",serif;color:#000000;display:grid;place-items:center;padding:.6rem}
+.case-jour small{position:absolute;left:.7rem;bottom:.6rem;font:600 .8rem/1.2 "Poppins",sans-serif}
+.case-jour[data-ferme="1"]::after{content:"";position:absolute;right:.7rem;top:.7rem;width:1.1rem;height:1.1rem;background:currentColor;-webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="black" d="M7 10V7a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 20 11.5v9A1.5 1.5 0 0 1 18.5 22h-13A1.5 1.5 0 0 1 4 20.5v-9A1.5 1.5 0 0 1 5.5 10H7zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>') center/contain no-repeat;mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="black" d="M7 10V7a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 20 11.5v9A1.5 1.5 0 0 1 18.5 22h-13A1.5 1.5 0 0 1 4 20.5v-9A1.5 1.5 0 0 1 5.5 10H7zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>') center/contain no-repeat}
+.case-jour[data-ouvert="1"]{outline:3px solid var(--texte);outline-offset:3px}
+dialog.carte{border:none;border-radius:26px;padding:0;max-width:min(640px,100% - 2rem);width:100%;background:var(--fond-2);color:var(--texte);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog.carte::backdrop{background:rgba(5,8,30,.72)}
+.carte-haut{padding:1.6rem 1.6rem 1.2rem;color:#000000}
+.carte-haut h2,.carte-haut p{color:#000000}
+.carte-corps{padding:1.4rem 1.6rem 1.6rem}
+.carte-corps h3{font-size:1.1rem;margin-top:1.2rem}
+.carte .fermer{position:absolute;right:.9rem;top:.9rem;background:#FFFFFF;color:#000000;border:none}
+
+/* ---------- Boutique ---------- */
+.produits{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1.25rem}
+.produit{border:1px solid var(--filet);border-radius:24px;overflow:hidden;background:var(--fond-2);display:flex;flex-direction:column}
+.produit img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.produit .corps{padding:1.2rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.produit .prix{font:700 1.4rem/1 "Poppins",sans-serif}
+.produit .paiements{margin-top:auto;display:grid;gap:.5rem}
+.etapes{counter-reset:e;list-style:none;padding:0;margin:0;display:grid;gap:1rem}
+.etapes li{counter-increment:e;padding-left:3.2rem;position:relative}
+.etapes li::before{content:counter(e);position:absolute;left:0;top:0;width:2.2rem;height:2.2rem;border-radius:999px;display:grid;place-items:center;background:var(--bouton-fond);color:var(--bouton-texte);font-weight:700}
+
+/* ---------- Pied de page ---------- */
+.pied{border-top:1px solid var(--filet);padding-block:3rem 2rem;margin-top:2rem}
+.pied-aide{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;background:var(--aide-fond);color:var(--aide-texte);border-radius:22px;padding:1.2rem 1.5rem;margin-bottom:2.5rem}
+.pied .pied-aide p,.pied .pied-aide strong{margin:0;color:var(--aide-texte)}
+.pied .pied-aide a{color:var(--aide-texte);font-weight:700}
+.pied-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2rem}
+.pied h2{font:700 1rem/1.3 "Poppins",sans-serif;margin-bottom:.7rem}
+.pied ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.pied .pied-grille a{color:var(--lien)}
+.pied .bas{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--filet);font-size:.93rem}
+.pied .bas p{margin:0}
+
+/* ---------- Mouvement ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .btn,.monde{transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .2s}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Impression ---------- */
+@media print{.entete,.pied-aide,.outils,.btn{display:none}body{background:#fff;color:#000}a{color:#000}}
+
+/* ---------- Boutons des plateformes, aux couleurs officielles (icônes Simple Icons, CC0) ---------- */
+.plateformes{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn-plat{display:inline-flex;align-items:center;gap:.6rem;min-height:3.2rem;padding:.7rem 1.25rem .7rem 1rem;border-radius:999px;font:600 1rem/1 "Poppins",sans-serif;text-decoration:none;color:#FFFFFF;background:var(--c)}
+.btn-plat:hover{color:#FFFFFF;filter:brightness(1.08);transform:translateY(-1px)}
+.btn-plat i{width:1.45rem;height:1.45rem;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;flex:none}
+.btn-plat.sombre-texte,.btn-plat.sombre-texte:hover{color:#000000}
+.p-apple{--c:#9933CC;--ic:url(marques/applepodcasts.svg)}
+.p-spotify{--c:#1ED760;--ic:url(marques/spotify.svg)}
+.p-youtube{--c:#E00000;--ic:url(marques/youtube.svg)}
+.p-instagram{--c:linear-gradient(45deg,#FEDA75,#FA7E1E 25%,#D62976 50%,#962FBF 75%,#4F5BD5);--ic:url(marques/instagram.svg)}
+.p-rss{--c:#FFA500;--ic:url(marques/rss.svg)}
+.p-deezer{--c:#A238FF;--ic:url(marques/deezer.svg)}
+.p-payhip{--c:#0038E0;--ic:url(marques/applepay.svg)}
+.logos-paiement{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+.logos-paiement span{display:inline-grid;place-items:center;height:2.4rem;padding:0 .8rem;border-radius:10px;background:#FFFFFF;border:1px solid rgba(0,0,0,.12)}
+.logos-paiement i{display:block;height:1.4rem;width:3.2rem;background:var(--c);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+
+/* ---------- La lettre ---------- */
+.lettre-scene{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(2rem,5vw,4rem);align-items:center}
+.lettre-titre{font-size:clamp(3rem,8vw,6rem);line-height:.95}
+.apercu{position:relative;border-radius:26px;background:#FFFDF4;color:#000000;padding:0;box-shadow:0 40px 80px -30px rgba(0,0,0,.55);transform:rotate(-1.5deg);overflow:hidden;max-width:520px;justify-self:center}
+.apercu *{color:#000000}
+.apercu .bandeau{background:linear-gradient(120deg,#EEA0CD,#88CBEB 45%,#C7B8FF 70%,#FFE3A8);padding:1.3rem 1.5rem;display:flex;align-items:center;gap:.8rem}
+.apercu .bandeau img{height:30px;width:auto}
+.apercu .corps{padding:1.5rem}
+.apercu .meta{font-size:.85rem;margin-bottom:.9rem}
+.apercu h3{font-size:1.5rem;margin-bottom:.6rem}
+.apercu ul{padding-left:1.1rem;margin:.6rem 0 1.1rem}
+.apercu .faux-btn{display:inline-block;background:#000000;color:#FFFFFF!important;border-radius:999px;padding:.6rem 1.1rem;font-weight:600;font-size:.92rem}
+.promesses{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.9rem}
+.promesses li{display:flex;gap:.8rem;align-items:flex-start}
+.promesses svg{flex:none;width:1.5rem;height:1.5rem;color:var(--lien);margin-top:.15rem}
+.form-lettre{display:flex;flex-wrap:wrap;gap:.7rem;align-items:end;max-width:none}
+.form-lettre .champ{flex:1 1 220px}
+.form-lettre .case,.form-lettre .message-formulaire,.form-lettre .note{flex-basis:100%}
+.carte-lettre{border-radius:30px;padding:clamp(1.6rem,4vw,3rem);background:var(--fond-2);border:1px solid var(--filet)}
+[hidden]{display:none!important}
