@@ -1,0 +1,53 @@
+/* La surprise du 25 décembre (version 9.21) */
+.sp{position:relative;overflow:hidden;padding:clamp(3rem,8vw,6rem) 0 clamp(3rem,7vw,5rem);min-height:70vh}
+.sp-ciel{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 20% 10%,color-mix(in srgb,var(--pop-a) 30%,transparent),transparent 70%),radial-gradient(55% 45% at 85% 20%,color-mix(in srgb,var(--pop-d) 28%,transparent),transparent 70%),radial-gradient(60% 50% at 50% 100%,color-mix(in srgb,var(--pop-c) 22%,transparent),transparent 70%)}
+.sp-scene{position:relative;z-index:2;text-align:center}
+.sp-scene .chapo{margin-inline:auto;max-width:44rem}
+.sp-sur{text-align:center;max-width:none;font:600 .95rem/1 "Poppins",sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:1.2rem 0 .4rem}
+.sp h1{font-size:clamp(2.2rem,6vw,4.2rem)}
+.sp .rangee{justify-content:center}
+.sp-compte{font:400 1.6rem/1.2 "Super Dream","Bagel Fat One",sans-serif;margin:.6rem 0 1.4rem}
+/* Le paquet cadeau */
+.sp-cadeau{position:relative;width:150px;height:150px;margin:0 auto;animation:spBalance 3.2s ease-in-out infinite}
+.sp-boite{position:absolute;left:12px;right:12px;bottom:0;height:92px;border-radius:14px;background:linear-gradient(135deg,#FB4E5F,#F5257E);border:3px solid var(--encre);box-shadow:6px 6px 0 var(--encre)}
+.sp-couvercle{position:absolute;left:2px;right:2px;top:30px;height:34px;border-radius:12px;background:linear-gradient(135deg,#FE9951,#FB4E5F);border:3px solid var(--encre);box-shadow:6px 6px 0 var(--encre);z-index:2;transform-origin:20% 100%}
+.sp-ruban{position:absolute;left:50%;top:30px;bottom:0;width:22px;margin-left:-11px;background:#FFE45E;border-inline:3px solid var(--encre);z-index:3}
+.sp-noeud{position:absolute;left:50%;top:8px;width:64px;height:30px;margin-left:-32px;z-index:4;background:radial-gradient(circle at 25% 60%,#FFE45E 0 13px,transparent 14px),radial-gradient(circle at 75% 60%,#FFE45E 0 13px,transparent 14px);filter:drop-shadow(0 0 0 var(--encre))}
+.sp-ouvert{animation:none}
+.sp-ouvert .sp-couvercle,.sp-ouvert .sp-ruban,.sp-ouvert .sp-noeud{animation:spOuvre 1.1s cubic-bezier(.3,1.4,.5,1) .25s both}
+.sp-ouvert .sp-ruban{animation:none;top:58px}
+.sp-ouvert::after{content:"";position:absolute;left:50%;top:-30px;width:180px;height:180px;margin-left:-90px;border-radius:50%;background:radial-gradient(circle,rgba(255,228,94,.85),transparent 65%);animation:spEclat 1.4s ease-out .5s both;pointer-events:none}
+@keyframes spBalance{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-6px)}}
+@keyframes spOuvre{from{transform:none}to{transform:translate(-18px,-30px) rotate(-18deg)}}
+@keyframes spEclat{from{opacity:0;transform:scale(.3)}50%{opacity:1}to{opacity:.0;transform:scale(1.4)}}
+/* Titre arc-en-ciel */
+.sp-arc{background:linear-gradient(100deg,#FE9951,#FB4E5F 30%,#F5257E 55%,#A100FF 80%,#6F7BFF);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:spArc 6s ease-in-out infinite alternate}
+[data-theme="dark"] .sp-arc{background-image:linear-gradient(100deg,#FFE45E,#FF8CFF 40%,#9DB9FF 70%,#3FCB93)}
+@keyframes spArc{to{background-position:100% 0}}
+/* Les cartes */
+.sp-cartes{list-style:none;padding:0;margin:2.4rem auto 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.3rem;max-width:72rem;text-align:left}
+.sp-carte{position:relative;border:2.5px solid var(--encre);border-radius:24px;padding:1.4rem 1.3rem 1.3rem;background:var(--fond-2);box-shadow:5px 5px 0 var(--encre);animation:spMonte .6s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(.9s + var(--i)*.12s)}
+.sp-carte h2{font-size:1.35rem;margin:.6rem 0 .4rem}
+.sp-carte p{margin:0;font-size:.98rem;line-height:1.6}
+.sp-pi{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;font-size:2rem;border:2.5px solid var(--encre)}
+.sp-pi img{width:52px;height:52px;object-fit:contain}
+.sp-c1 .sp-pi{background:#FFE45E}.sp-c2 .sp-pi{background:#9DB9FF}.sp-c3 .sp-pi{background:#FF8CFF}.sp-c4 .sp-pi{background:#3FCB93}
+@keyframes spMonte{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.sp-actions{margin-bottom:1.6rem}
+.sp-note{max-width:44rem;margin:0 auto;font-size:.92rem;line-height:1.6}
+/* Confettis */
+.sp-confettis{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.sp-cf{position:absolute;top:-24px;left:var(--x);width:12px;height:16px;background:var(--c);animation:spTombe var(--t) linear var(--d) both;border-radius:3px}
+.sp-f1{width:14px;height:14px;border-radius:50%}
+.sp-f2{width:18px;height:10px;border-radius:18px 18px 2px 2px}
+@keyframes spTombe{from{transform:translateY(0) rotate(0)}to{transform:translateY(110vh) rotate(var(--r))}}
+/* Bandeau de l'accueil */
+.sp-band{display:flex;align-items:center;gap:1.1rem;text-decoration:none;color:var(--texte);border:2.5px solid var(--encre);border-radius:24px;padding:1.1rem 1.3rem;background:var(--fond-2);box-shadow:5px 5px 0 var(--encre)}
+.sp-band .sp-cadeau{width:84px;height:84px;flex:none;margin:0;transform:scale(.56);transform-origin:center;animation:none}
+.sp-band-mini{width:66px;height:66px;flex:none;display:grid;place-items:center;border-radius:20px;background:linear-gradient(135deg,#FB4E5F,#F5257E);border:2.5px solid var(--encre);font-size:2rem}
+.sp-band b{display:block;font-family:"Fraunces",Georgia,serif;font-size:1.25rem;line-height:1.2}
+.sp-band span.sp-band-texte{display:block;font-size:.95rem;margin-top:.2rem}
+.sp-band .lien-fleche{margin-left:auto;white-space:nowrap}
+.sp-band-ouvert .sp-band-mini{background:linear-gradient(135deg,#FFE45E,#FF8CFF);animation:spBalance 3.2s ease-in-out infinite}
+@media (max-width:640px){.sp-band{flex-wrap:wrap}.sp-band .lien-fleche{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.sp-cadeau,.sp-carte,.sp-arc,.sp-ouvert .sp-couvercle,.sp-ouvert .sp-noeud,.sp-band-ouvert .sp-band-mini{animation:none!important}.sp-ouvert .sp-couvercle{transform:translate(-18px,-30px) rotate(-18deg)}}
