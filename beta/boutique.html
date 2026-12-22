@@ -4,8 +4,8 @@
 <base href="../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bêta · La boutique En nuances · En nuances</title>
-<meta name="description" content="Les guides numériques, livres et objets d&#x27;En nuances et d&#x27;On s&#x27;dit tout !. Paiement sécurisé par carte, Apple Pay ou PayPal.">
+<title>Bêta · La boutique · En nuances</title>
+<meta name="description" content="La page de la boutique se dévoile le 25 décembre 2026. En attendant, rien n&#x27;est en vente sur le site.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://en-nuances.fr/boutique.html">
 <meta name="color-scheme" content="light dark">
@@ -14,8 +14,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="En nuances">
-<meta property="og:title" content="La boutique En nuances · En nuances">
-<meta property="og:description" content="Les guides numériques, livres et objets d&#x27;En nuances et d&#x27;On s&#x27;dit tout !. Paiement sécurisé par carte, Apple Pay ou PayPal.">
+<meta property="og:title" content="La boutique · En nuances">
+<meta property="og:description" content="La page de la boutique se dévoile le 25 décembre 2026. En attendant, rien n&#x27;est en vente sur le site.">
 <meta property="og:url" content="https://en-nuances.fr/boutique.html">
 <meta property="og:image" content="https://en-nuances.fr/assets/partage.png">
 <link rel="icon" href="assets/favicon-v2-noir-64.png" sizes="64x64" type="image/png" media="(prefers-color-scheme: light)">
@@ -26,7 +26,7 @@
 <link rel="manifest" href="manifeste-v2.webmanifest">
 <link rel="preload" href="assets/fonts/poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/super-golden.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=9.21">
+<link rel="stylesheet" href="assets/site.css?v=9.22"><link rel="stylesheet" href="assets/surprise.css?v=9.22">
 <script>document.documentElement.classList.add("js");(function(){var t;try{t=localStorage.getItem("en-nuances-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;var m=document.querySelector('meta[name=color-scheme]');if(m)m.setAttribute("content",t)})();</script>
 <link rel="stylesheet" href="beta-atelier.css?v=1">
 <script src="beta-atelier.js?v=1" defer></script>
@@ -48,53 +48,82 @@
   </div>
 </header>
 <main id="contenu" tabindex="-1">
-<section class="heros">
-  <div class="enveloppe">
-    <h1>La boutique</h1>
-    <p class="chapo">Des guides numériques, des livres et quelques objets, pour prolonger ce qui se dit dans le podcast et dans le calendrier.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="bq-bulle" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FE9951"/><stop offset=".35" stop-color="#FB4E5F"/><stop offset=".7" stop-color="#F5257E"/><stop offset="1" stop-color="#A100FF"/></linearGradient>
+    <linearGradient id="bq-iris" x1="0" x2="1"><stop offset="0" stop-color="#9DB9FF"/><stop offset=".33" stop-color="#FF8CFF"/><stop offset=".66" stop-color="#FFE45E"/><stop offset="1" stop-color="#3FCB93"/></linearGradient>
+    <linearGradient id="bq-verre" x1="0" x2="1"><stop offset="0" stop-color="#E8F4FF"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9ECFF"/></linearGradient>
+    <symbol id="bq-parapluie" viewBox="0 0 40 30"><path d="M3 15a17 13 0 0 1 34 0z" fill="url(#bq-iris)" stroke="#2A0B3D" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 15v9a3.5 3.5 0 0 1-7 0" fill="none" stroke="#2A0B3D" stroke-width="2.4" stroke-linecap="round"/><path d="M14 15c0-6 3-11 6-13M26 15c0-6-3-11-6-13" fill="none" stroke="#2A0B3D" stroke-width="1.6"/></symbol>
+    <symbol id="bq-gourde" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="186" rx="46" ry="7" fill="#2A0B3D" opacity=".18"/>
+      <rect x="78" y="22" width="44" height="22" rx="7" fill="#F5257E" stroke="#2A0B3D" stroke-width="4"/>
+      <use href="beta/boutique.html#bq-parapluie" x="84" y="2" width="32" height="24"/>
+      <path d="M86 44h28v10c14 6 22 18 22 34v76a16 16 0 0 1-16 16H80a16 16 0 0 1-16-16V88c0-16 8-28 22-34z" fill="url(#bq-verre)" fill-opacity=".9" stroke="#2A0B3D" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M68 120h64v44a12 12 0 0 1-12 12H80a12 12 0 0 1-12-12z" fill="#9DB9FF" opacity=".55"/>
+      <g stroke="#2A0B3D" stroke-width="3" stroke-linecap="round"><path d="M118 96h14M122 112h10M118 128h14M122 144h10M118 160h14"/></g>
+      <g font-family="Poppins,sans-serif" font-size="8.5" font-weight="700" fill="#2A0B3D"><text x="76" y="99">respire</text><text x="76" y="131">tu gères</text><text x="76" y="163">bravo !</text></g>
+      <path d="M78 70c-4 8-5 20-5 34" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+    </symbol>
+    <symbol id="bq-mug" viewBox="0 0 200 200">
+      <ellipse cx="96" cy="182" rx="56" ry="8" fill="#2A0B3D" opacity=".18"/>
+      <path d="M140 86h10a22 22 0 0 1 0 44h-12" fill="none" stroke="#2A0B3D" stroke-width="10" stroke-linecap="round"/>
+      <path d="M140 86h10a22 22 0 0 1 0 44h-12" fill="none" stroke="#FFE45E" stroke-width="4" stroke-linecap="round"/>
+      <path d="M42 62h104v94a22 22 0 0 1-22 22H64a22 22 0 0 1-22-22z" fill="#FFFDF4" stroke="#2A0B3D" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="94" cy="62" rx="52" ry="10" fill="#7A3E1D" stroke="#2A0B3D" stroke-width="4"/>
+      <g transform="translate(62 96)"><path d="M6 0h22a10 10 0 0 1 10 10v8a10 10 0 0 1-10 10H16l-8 7 1-7H6A10 10 0 0 1-4 18v-8A10 10 0 0 1 6 0z" fill="#FFE45E" stroke="#2A0B3D" stroke-width="3"/><path d="M30 18h22a10 10 0 0 1 10 10v8a10 10 0 0 1-10 10h-2l1 7-8-7H30a10 10 0 0 1-10-10v-8a10 10 0 0 1 10-10z" fill="#FF8CFF" stroke="#2A0B3D" stroke-width="3"/></g>
+      <g fill="none" stroke="#2A0B3D" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M78 40c-6-8 6-12 0-20M96 40c-6-8 6-12 0-20M114 40c-6-8 6-12 0-20"/></g>
+    </symbol>
+    <symbol id="bq-tshirt" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="186" rx="66" ry="7" fill="#2A0B3D" opacity=".16"/>
+      <path d="M72 28c6 10 16 14 28 14s22-4 28-14l42 20-16 36-18-8v100H64V76l-18 8-16-36z" fill="#FFFFFF" stroke="#2A0B3D" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M72 28c6 10 16 14 28 14s22-4 28-14" fill="none" stroke="#2A0B3D" stroke-width="4"/>
+      <use href="beta/boutique.html#bq-parapluie" x="70" y="76" width="60" height="45"/>
+      <text x="100" y="140" text-anchor="middle" font-family="Poppins,sans-serif" font-size="15" font-weight="800" fill="url(#bq-bulle)">en nuances</text>
+    </symbol>
+    <symbol id="bq-carnet" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="184" rx="58" ry="7" fill="#2A0B3D" opacity=".16"/>
+      <rect x="46" y="26" width="112" height="150" rx="14" fill="url(#bq-bulle)" stroke="#2A0B3D" stroke-width="4"/>
+      <rect x="50" y="30" width="16" height="142" rx="8" fill="#2A0B3D" opacity=".16"/>
+      <g fill="#FFFDF4" stroke="#2A0B3D" stroke-width="3"><circle cx="58" cy="50" r="4"/><circle cx="58" cy="80" r="4"/><circle cx="58" cy="110" r="4"/><circle cx="58" cy="140" r="4"/></g>
+      <rect x="76" y="54" width="62" height="40" rx="10" fill="#FFFDF4" stroke="#2A0B3D" stroke-width="3"/>
+      <text x="107" y="80" text-anchor="middle" font-family="Poppins,sans-serif" font-size="17" font-weight="800" fill="#2A0B3D">2027</text>
+      <path d="M142 26v46l7-6 7 6V26" fill="#FFE45E" stroke="#2A0B3D" stroke-width="3" stroke-linejoin="round"/>
+      <g fill="#FFFFFF"><circle cx="90" cy="130" r="5"/><circle cx="106" cy="122" r="3"/><circle cx="122" cy="138" r="4"/></g>
+    </symbol>
+    <symbol id="bq-stylo" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="182" rx="60" ry="6" fill="#2A0B3D" opacity=".16"/>
+      <g transform="rotate(-38 100 100)">
+        <rect x="88" y="20" width="24" height="132" rx="12" fill="url(#bq-iris)" stroke="#2A0B3D" stroke-width="4"/>
+        <rect x="104" y="26" width="6" height="58" rx="3" fill="#2A0B3D"/>
+        <path d="M88 150h24l-12 30z" fill="#FFFDF4" stroke="#2A0B3D" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="100" cy="176" r="3" fill="#2A0B3D"/>
+        <rect x="86" y="58" width="28" height="10" fill="#F5257E" stroke="#2A0B3D" stroke-width="3"/>
+      </g>
+      <path d="M40 172c14-10 26 6 40-4s24 4 36-2" fill="none" stroke="#F5257E" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="bq-guide" viewBox="0 0 200 200">
+      <ellipse cx="100" cy="186" rx="62" ry="7" fill="#2A0B3D" opacity=".16"/>
+      <rect x="40" y="20" width="120" height="160" rx="16" fill="#2A0B3D"/>
+      <rect x="48" y="28" width="104" height="140" rx="10" fill="#FFFDF4"/>
+      <rect x="56" y="38" width="88" height="46" rx="10" fill="url(#bq-bulle)"/>
+      <use href="beta/boutique.html#bq-parapluie" x="80" y="44" width="40" height="30"/>
+      <g fill="#2A0B3D"><rect x="56" y="94" width="70" height="6" rx="3"/><rect x="56" y="108" width="88" height="5" rx="2.5" opacity=".4"/><rect x="56" y="120" width="80" height="5" rx="2.5" opacity=".4"/><rect x="56" y="132" width="86" height="5" rx="2.5" opacity=".4"/></g>
+      <rect x="56" y="146" width="50" height="14" rx="7" fill="#3FCB93" stroke="#2A0B3D" stroke-width="2"/>
+      <circle cx="100" cy="174" r="2.5" fill="#FFFDF4"/>
+    </symbol>
+  </defs>
+</svg>
+<div id="bq-coffre">
+<section class="bq-attente">
+  <div class="enveloppe mince" style="text-align:center">
+    <div class="sp-cadeau" aria-hidden="true"><span class="sp-couvercle"></span><span class="sp-boite"></span><span class="sp-ruban"></span><span class="sp-noeud"></span></div>
+    <p class="sp-sur">Chut…</p>
+    <h1>Cette page se dévoile <span class="titre-pop">le 25 décembre</span>.</h1>
+    <p class="chapo" style="margin-inline:auto">Rien n'est en vente sur le site pour l'instant. Reviens le jour de Noël : tout sera expliqué ici.</p>
+    <div class="rangee" style="justify-content:center"><a class="btn" href="beta/surprise.html">La surprise du 25 décembre</a><a class="btn btn-contour" href="beta/calendrier.html">Le calendrier 24 petits pas</a></div>
   </div>
 </section>
-
-<section class="section" aria-labelledby="titre-produits">
-  <div class="enveloppe">
-    <h2 id="titre-produits" class="visually-hidden">Les produits</h2>
-    <div class="produits" id="produits"></div>
-    <div id="boutique-vide" class="encadre" hidden>
-      <h2 style="font-size:1.8rem">La boutique ouvre bientôt.</h2>
-      <p>Les premiers guides sont en cours d'écriture. En attendant, le calendrier de l'Avent 24 petits pas est gratuit, et la boutique de Parlons mieux est déjà ouverte.</p>
-      <div class="rangee"><a class="btn" href="beta/calendrier.html">Le calendrier, c'est cadeau</a><a class="btn btn-contour" data-lien="reseaux.payhipParlonsMieux" hidden>La boutique de Parlons mieux sur Payhip</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="titre-achat">
-  <div class="enveloppe grille-2">
-    <div>
-      <h2 id="titre-achat">Comment se passe un achat</h2>
-      <ol class="etapes">
-        <li>Tu choisis un produit et tu cliques sur son bouton d'achat.</li>
-        <li>Tu paies sur une page sécurisée de notre prestataire de paiement : carte bancaire, Apple Pay, Google Pay ou PayPal. Nous ne voyons jamais ton numéro de carte.</li>
-        <li>Pour un guide numérique, le fichier t'arrive aussitôt par e-mail. Pour un objet, il est imprimé et expédié chez toi.</li>
-        <li>Une facture t'est envoyée automatiquement.</li>
-      </ol>
-    </div>
-    <div class="encadre">
-      <h2 style="font-size:1.6rem">Bon à savoir</h2>
-      <p>Chaque produit indique qui le vend. Les <a href="beta/conditions-de-vente.html">conditions de vente</a> précisent le droit de rétractation, la livraison et les remboursements.</p>
-      <p>Sur la boutique On s'dit tout !, chaque facture portera la mention « TVA non applicable, article 293 B du CGI ».</p>
-      <p>Moyens de paiement acceptés :</p>
-      <div class="logos-paiement" aria-label="Carte Visa, Mastercard, Apple Pay, Google Pay, PayPal, paiement sécurisé par Stripe">
-        <span title="Visa"><i style="--c:#1A1F71;--ic:url(assets/marques/visa.svg)"></i></span>
-        <span title="Mastercard"><i style="--c:#EB001B;--ic:url(assets/marques/mastercard.svg)"></i></span>
-        <span title="Apple Pay"><i style="--c:#000000;--ic:url(assets/marques/applepay.svg)"></i></span>
-        <span title="Google Pay"><i style="--c:#4285F4;--ic:url(assets/marques/googlepay.svg)"></i></span>
-        <span title="PayPal"><i style="--c:#002991;--ic:url(assets/marques/paypal.svg)"></i></span>
-        <span title="Stripe"><i style="--c:#635BFF;--ic:url(assets/marques/stripe.svg)"></i></span>
-      </div>
-      <p style="margin-top:1.2rem">Une question sur une commande ? <a href="beta/contact.html">Écris-nous</a>, nous répondons sous quelques jours.</p>
-    </div>
-  </div>
-</section>
+</div>
 </main>
 <footer class="pied">
   <div class="enveloppe">
@@ -136,8 +165,8 @@
     </div>
   </div>
 </footer>
-<script src="assets/config.js?v=9.21" defer></script>
-<script src="assets/site.js?v=9.21" defer></script>
-
+<script src="assets/config.js?v=9.22" defer></script>
+<script src="assets/site.js?v=9.22" defer></script>
+<script src="assets/surprise-paquet.js?v=9.22" defer></script><script src="assets/boutique-coffre.js?v=9.22" defer></script>
 </body>
 </html>

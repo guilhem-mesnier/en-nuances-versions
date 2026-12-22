@@ -26,7 +26,7 @@
 <link rel="manifest" href="manifeste-v2.webmanifest">
 <link rel="preload" href="assets/fonts/poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/super-golden.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=9.21">
+<link rel="stylesheet" href="assets/site.css?v=9.22">
 <script>document.documentElement.classList.add("js");(function(){var t;try{t=localStorage.getItem("en-nuances-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;var m=document.querySelector('meta[name=color-scheme]');if(m)m.setAttribute("content",t)})();</script>
 <link rel="stylesheet" href="beta-atelier.css?v=1">
 <script src="beta-atelier.js?v=1" defer></script>
@@ -113,9 +113,31 @@
     <p class="hi-quand revele">Qui on est</p>
     <h2 id="ch4" class="revele">Deux personnes, une même envie</h2>
     <div class="hi-duo">
-      <div class="revele hi-personne" style="--c1:#8E3FD0;--c2:#F5257E"><span class="hi-avatar" aria-hidden="true">🎙️</span><h3>Catherine Pacheco</h3><p>La voix de Parlons mieux. Elle écrit, elle interviewe, elle écoute, et elle anime la communauté.</p></div>
-      <div class="revele hi-personne" style="--c1:#2FA8FF;--c2:#3FCB93"><span class="hi-avatar" aria-hidden="true">🎨</span><h3>Guilhem Mesnier</h3><p>Diplômé d'un master en communication numérique. Il imagine les logos et la charte graphique, écrit et met en page les guides numériques, conçoit le calendrier de l'Avent et construit le site.</p></div>
+      <div class="revele hi-personne hi-avec-photo" style="--c1:#8E3FD0;--c2:#F5257E"><div class="hi-photo hi-photo-dessin" data-photo-prevue="assets/photos/catherine.webp" aria-hidden="true"><img src="assets/symboles/micro.svg" alt="" width="96" height="96"></div><h3>Catherine Pacheco</h3><p class="hi-role">Parlons mieux · On s'dit tout !</p><p>La voix de Parlons mieux. Elle écrit, elle interviewe, elle écoute, et elle anime la communauté.</p></div>
+      <div class="revele hi-personne hi-avec-photo" style="--c1:#2FA8FF;--c2:#3FCB93"><div class="hi-photo"><img src="assets/photos/guilhem.webp" alt="Portrait de Guilhem Mesnier" width="260" height="260" loading="lazy"></div><h3>Guilhem Mesnier</h3><p class="hi-role">On s'dit tout ! · le site En nuances</p><p>Diplômé d'un master en communication numérique. Il imagine les logos et la charte graphique, écrit et met en page les guides numériques, conçoit le calendrier de l'Avent et construit le site.</p></div>
     </div>
+    <p class="revele">Ce qu'on a décidé dès le départ : tout se fait à deux, l'initiative aussi. On avance avec un grand plan et des dates, chacun peut prendre une tâche dans le domaine de l'autre, on se prévient quand on veut faire quelque chose seul, et on apprend ensemble.</p>
+  </div>
+</section>
+
+<section class="hi-chap" aria-labelledby="ch4b" style="--c:#2FB8F0">
+  <div class="hi-num revele hi-num-picto" style="--c1:#2FB8F0;--c2:#A100FF"><img src="assets/symboles/quatre-couleurs.svg" alt=""></div>
+  <div class="hi-texte">
+    <p class="hi-quand revele">Novembre 2026</p>
+    <h2 id="ch4b" class="revele">Les coulisses : logos, charte et site</h2>
+    <p class="revele">Avant le calendrier, il a fallu donner un visage aux deux projets. Les logos sont passés par quatre séries de recherches, avec de nombreuses pistes dessinées puis écartées, jusqu'aux logos définitifs du 19 novembre. Le parapluie d'En nuances a ensuite été redessiné au propre le 20 novembre, toile après toile.</p>
+    <p class="revele">La charte graphique complète est arrivée le 27 novembre : les couleurs, les dégradés, la police <strong>Poppins</strong> pour En nuances et la police toute ronde <strong>Super Dream</strong> pour On s'dit tout !. Le même jour, le site s'est installé à son adresse, <strong>en-nuances.fr</strong>.</p>
+    <div class="hi-galerie">
+      <figure class="revele"><img src="assets/photos/charte-1.webp" alt="La couverture de la charte graphique En nuances" width="900" height="506" loading="lazy"><figcaption>La charte graphique, novembre 2026</figcaption></figure>
+      <figure class="revele"><img src="assets/photos/charte-2.webp" alt="Une maison, trois voix : En nuances, Parlons mieux et On s'dit tout !" width="900" height="506" loading="lazy"><figcaption>Une maison, trois voix</figcaption></figure>
+      <figure class="revele"><img src="assets/photos/charte-8.webp" alt="Le logo On s'dit tout ! et ses quatre bulles" width="900" height="506" loading="lazy"><figcaption>Le logo On s'dit tout !</figcaption></figure>
+    </div>
+    <ol class="hi-dates">
+      <li class="revele"><b>19 novembre</b><span>Les logos définitifs</span></li>
+      <li class="revele"><b>20 novembre</b><span>Le parapluie redessiné et une mini charte</span></li>
+      <li class="revele"><b>27 novembre</b><span>La charte complète et le site en ligne</span></li>
+      <li class="revele"><b>1<sup>er</sup> décembre</b><span>La première case du calendrier</span></li>
+    </ol>
   </div>
 </section>
 
@@ -153,7 +175,8 @@
     <p class="hi-quand revele">Et après ?</p>
     <h2 id="ch7" class="revele">La suite s'écrit en ce moment</h2>
     <ul class="hi-cartes">
-      <li class="revele" style="--c1:#F5257E;--c2:#FF9A3C"><b>🛍️</b><span>Une boutique : cartes, carnets, guides</span></li>
+      <li class="revele" style="--c1:#F5257E;--c2:#FF9A3C"><b>🎁</b><span>Une surprise à ouvrir le 25 décembre</span></li>
+      <li class="revele" style="--c1:#FFB020;--c2:#FFE08A"><b>📸</b><span>Bientôt, un compte Instagram En nuances</span></li>
       <li class="revele" style="--c1:#8E3FD0;--c2:#C77DFF"><b>🎙️</b><span>Un podcast à deux voix</span></li>
       <li class="revele" style="--c1:#2FA8FF;--c2:#9DB9FF"><b>✉️</b><span>Une lettre pour être prévenu des nouveautés</span></li>
     </ul>
@@ -203,8 +226,8 @@
     </div>
   </div>
 </footer>
-<script src="assets/config.js?v=9.21" defer></script>
-<script src="assets/site.js?v=9.21" defer></script>
+<script src="assets/config.js?v=9.22" defer></script>
+<script src="assets/site.js?v=9.22" defer></script>
 
 </body>
 </html>

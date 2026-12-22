@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bêta · La surprise du 25 décembre · En nuances</title>
-<meta name="description" content="Le 25 décembre 2026, En nuances ouvre sa surprise : la boutique On s&#x27;dit tout ! arrive, avec des guides numériques et des projets pour la nouvelle année.">
+<meta name="description" content="Le 25 décembre 2026, En nuances ouvre un paquet surprise. Reviens le jour de Noël et tape le code du jour pour l&#x27;ouvrir.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://en-nuances.fr/surprise.html">
 <meta name="color-scheme" content="light dark">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="En nuances">
 <meta property="og:title" content="La surprise du 25 décembre · En nuances">
-<meta property="og:description" content="Le 25 décembre 2026, En nuances ouvre sa surprise : la boutique On s&#x27;dit tout ! arrive, avec des guides numériques et des projets pour la nouvelle année.">
+<meta property="og:description" content="Le 25 décembre 2026, En nuances ouvre un paquet surprise. Reviens le jour de Noël et tape le code du jour pour l&#x27;ouvrir.">
 <meta property="og:url" content="https://en-nuances.fr/surprise.html">
 <meta property="og:image" content="https://en-nuances.fr/assets/partage.png">
 <link rel="icon" href="assets/favicon-v2-noir-64.png" sizes="64x64" type="image/png" media="(prefers-color-scheme: light)">
@@ -26,7 +26,7 @@
 <link rel="manifest" href="manifeste-v2.webmanifest">
 <link rel="preload" href="assets/fonts/poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/super-golden.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=9.21"><link rel="stylesheet" href="assets/surprise.css?v=9.21">
+<link rel="stylesheet" href="assets/site.css?v=9.22"><link rel="stylesheet" href="assets/surprise.css?v=9.22">
 <script>document.documentElement.classList.add("js");(function(){var t;try{t=localStorage.getItem("en-nuances-theme")}catch(e){}if(t!=="light"&&t!=="dark"){t="light"}document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;var m=document.querySelector('meta[name=color-scheme]');if(m)m.setAttribute("content",t)})();</script>
 <link rel="stylesheet" href="beta-atelier.css?v=1">
 <script src="beta-atelier.js?v=1" defer></script>
@@ -50,31 +50,24 @@
 <main id="contenu" tabindex="-1">
 <section class="sp" id="surprise" data-jour="2026-12-25">
   <div class="sp-ciel" aria-hidden="true"></div>
-  <div class="enveloppe sp-scene">
+  <div class="enveloppe sp-scene" id="sp-scene">
     <div class="sp-avant" id="sp-avant">
       <div class="sp-cadeau" aria-hidden="true"><span class="sp-couvercle"></span><span class="sp-boite"></span><span class="sp-ruban"></span><span class="sp-noeud"></span></div>
       <p class="sp-sur">Chut…</p>
       <h1><span class="titre-pop">Une surprise</span> arrive le 25 décembre.</h1>
       <p class="chapo">Reviens le jour de Noël : on ouvrira le paquet ensemble.</p>
-      <p class="sp-compte" id="sp-compte"></p>
-      <div class="rangee"><a class="btn" href="beta/calendrier.html">En attendant, le calendrier</a></div>
+      <p class="sp-compte" id="sp-compte" aria-live="polite"></p>
+      <form class="sp-code" id="sp-code" hidden autocomplete="off">
+        <label for="sp-champ">Tape le code du jour pour ouvrir le paquet</label>
+        <p class="sp-indice">Petit indice : c'est le jour de Noël.</p>
+        <div class="sp-code-ligne">
+          <input id="sp-champ" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="?" aria-describedby="sp-erreur">
+          <button class="btn" type="submit">Ouvrir le paquet</button>
+        </div>
+        <p class="sp-erreur" id="sp-erreur" role="alert"></p>
+      </form>
+      <div class="rangee" id="sp-attente"><a class="btn" href="beta/calendrier.html">En attendant, le calendrier</a></div>
     </div>
-    <template id="sp-revele">
-      <div class="sp-apres">
-        <div class="sp-cadeau sp-ouvert" aria-hidden="true"><span class="sp-couvercle"></span><span class="sp-boite"></span><span class="sp-ruban"></span><span class="sp-noeud"></span></div>
-        <p class="sp-sur">Surprise !</p>
-        <h1><span class="titre-pop sp-arc">La boutique arrive</span></h1>
-        <p class="chapo">Après les 24 petits pas, On s'dit tout ! ouvre bientôt sa boutique : des guides numériques d'abord, puis quelques objets pensés pour prendre soin de soi au quotidien. Et plein de projets pour la nouvelle année.</p>
-        <ul class="sp-cartes">
-          <li class="sp-carte sp-c1" style="--i:0"><span class="sp-pi" aria-hidden="true"><img src="assets/logos/on-sdit-tout-clair.webp" alt="" width="64" height="64"></span><h2>La boutique On s'dit tout !</h2><p>Une seule boutique pour le duo, avec tout ce qu'on prépare à deux. Elle ouvre bientôt : on te prévient dès que c'est prêt.</p></li>
-          <li class="sp-carte sp-c2" style="--i:1"><span class="sp-pi" aria-hidden="true">📘</span><h2>Les guides numériques</h2><p>Les premiers guides arrivent en premier : l'un écrit le fond, l'autre soigne la forme. À lire sur ton téléphone ou à imprimer.</p></li>
-          <li class="sp-carte sp-c3" style="--i:2"><span class="sp-pi" aria-hidden="true">🎁</span><h2>Des objets à venir</h2><p>Une gourde avec de petits messages, un mug, un t-shirt au logo irisé, un carnet pour 2027… On les teste d'abord nous-mêmes avant de te les proposer.</p></li>
-          <li class="sp-carte sp-c4" style="--i:3"><span class="sp-pi" aria-hidden="true">🎆</span><h2>La nouvelle année</h2><p>De bonnes résolutions toutes douces, et d'autres projets qui se préparent pour 2027. Reste dans le coin.</p></li>
-        </ul>
-        <div class="rangee sp-actions"><a class="btn" href="beta/boutique.html">Voir la page de la boutique</a><a class="btn btn-contour" data-lien="reseaux.payhipParlonsMieux" hidden>La boutique de Parlons mieux est déjà ouverte</a></div>
-        <p class="sp-note">Bon à savoir pour la future boutique : chaque facture portera la mention « TVA non applicable, article 293 B du CGI », et les <a href="beta/conditions-de-vente.html">conditions de vente</a> (droit de rétractation compris) seront affichées avant tout achat.</p>
-      </div>
-    </template>
   </div>
 </section>
 </main>
@@ -118,8 +111,8 @@
     </div>
   </div>
 </footer>
-<script src="assets/config.js?v=9.21" defer></script>
-<script src="assets/site.js?v=9.21" defer></script>
-<script src="assets/surprise.js?v=9.21" defer></script>
+<script src="assets/config.js?v=9.22" defer></script>
+<script src="assets/site.js?v=9.22" defer></script>
+<script src="assets/surprise-paquet.js?v=9.22" defer></script><script src="assets/surprise.js?v=9.22" defer></script>
 </body>
 </html>
