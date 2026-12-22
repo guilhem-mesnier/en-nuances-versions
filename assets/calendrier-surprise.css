@@ -1,0 +1,20 @@
+/* La surprise du 25 décembre dans le calendrier (version 9.23) */
+html.cs-fige{overflow:hidden}
+.cs{position:fixed;inset:0;z-index:9999;overflow:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(60% 45% at 15% 5%,#FFD3B0,transparent 70%),radial-gradient(55% 45% at 90% 10%,#E3C4FF,transparent 70%),radial-gradient(70% 45% at 50% 100%,#FFC2D4,transparent 70%),#FFF8EE;color:#2A0B3D;animation:cs-ap .4s ease both}
+.cs-arrivee{min-height:100%;display:grid;place-content:center;justify-items:center;gap:1.6rem;text-align:center;padding:1.5rem}
+.cs-arrivee p{margin:0;font:400 clamp(1.7rem,5vw,3rem)/1.15 "Super Dream","Poppins",sans-serif;color:#2A0B3D;max-width:18ch}
+.cs-arrivee .sp-cadeau{animation:cs-tombe .9s cubic-bezier(.2,1.5,.4,1) both,cs-remue .35s 1s ease-in-out 4 alternate}
+.cs-page{padding:clamp(3.5rem,8vw,5rem) clamp(1rem,4vw,3rem) 3rem;max-width:1180px;margin:auto;position:relative;z-index:2}
+.cs-page .cs-titre{font:400 clamp(2.3rem,7vw,4.6rem)/1.08 "Super Dream","Poppins",sans-serif;margin:.4rem 0 1rem;text-align:center}
+.cs .chapo,.cs .sp-carte p,.cs .sp-note{color:#2A0B3D}
+.cs-page>.sp-scene>.sp-apres{animation:cs-paf .6s cubic-bezier(.2,1.4,.4,1) both}
+.cs-fermer{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:5;width:48px;height:48px;border-radius:50%;border:2px solid #2A0B3D;background:#fff;color:#2A0B3D;font:600 26px/1 Poppins,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.cs .sp-confettis{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.cs-bandeau{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem .8rem;width:min(720px,calc(100% - 2rem));margin:1rem auto;padding:.9rem 1.2rem;border:2px solid #2A0B3D;border-radius:22px;background:#fff;color:#2A0B3D;font:600 1rem/1.35 Poppins,sans-serif;cursor:pointer;position:relative;z-index:6;box-shadow:4px 5px 0 #2A0B3D}
+.cs-bandeau b{background:#F5257E;color:#fff;border-radius:99px;padding:.3rem .9rem}
+.cs button:focus-visible,.cs a:focus-visible,.cs-bandeau:focus-visible{outline:3px solid #0038E0;outline-offset:3px}
+@keyframes cs-ap{from{opacity:0}}
+@keyframes cs-tombe{from{transform:translateY(-70vh) rotate(-14deg)}}
+@keyframes cs-remue{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes cs-paf{from{opacity:0;transform:scale(.8)}}
+@media(prefers-reduced-motion:reduce){.cs,.cs *{animation:none!important}}
